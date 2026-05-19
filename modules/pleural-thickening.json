@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pleural-thickening",
+  "title": "Pleural Thickening",
+  "parentSection": "pleura",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of pleural thickening identified on CXR",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pleural thickening restricts lung expansion causing restrictive ventilatory defect; extensive thickening (fibrothorax) may cause severe respiratory impairment; aetiology must be established to exclude malignancy",
+      "x-notes": "CXR detects pleural thickening >3 mm; CT quantifies extent and identifies nodularity, calcification, or underlying lung disease; ultrasound differentiates thickening from small effusion",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pleural thickening",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral pleural thickening strongly suggests asbestos exposure, prior bilateral empyema, or systemic inflammatory disease; unilateral thickening with volume loss indicates fibrothorax",
+      "x-notes": "Bilateral: asbestos-related pleural disease, prior bilateral empyema, rheumatoid arthritis; Unilateral: post-empyema fibrothorax, post-haemothorax, post-tuberculosis",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "distribution": {
+      "type": "string",
+      "title": "Distribution",
+      "description": "Anatomical distribution of pleural thickening",
+      "enum": [
+        "Apical",
+        "Basal",
+        "Diaphragmatic",
+        "Diffuse",
+        "Focal",
+        "Bilateral symmetric"
+      ],
+      "default": "Focal",
+      "x-clinicalSignificance": "Apical thickening (apical cap) may represent old tuberculosis, prior haemothorax, or Pancoast tumour; diaphragmatic thickening is the hallmark distribution of asbestos-related pleural disease",
+      "x-notes": "Apical cap: >5 mm is significant; bilateral apical caps suggest old TB or radiation; diaphragmatic pleural thickening with calcification is pathognomonic of prior asbestos exposure",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcification": {
+      "type": "string",
+      "title": "Calcification",
+      "description": "Presence of calcification within the pleural thickening",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pleural calcification indicates prior haemothorax, empyema, tuberculosis, or asbestos exposure; extensive bilateral diaphragmatic calcification is highly specific for asbestos-related pleural disease with medicolegal significance",
+      "x-notes": "Unilateral sheet calcification: prior haemothorax or empyema; Bilateral diaphragmatic calcification: asbestos plaques; Eggshell calcification: constrictive pericarditis (if pericardial); CT confirms extent and guides compensation claims",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "nodularity": {
+      "type": "string",
+      "title": "Nodularity",
+      "description": "Presence of nodular pleural thickening suggesting neoplastic involvement",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Nodular pleural thickening is a red flag for malignant pleural disease including mesothelioma and metastatic pleural carcinomatosis; requires urgent CT and pleural biopsy",
+      "x-notes": "Malignant pleural thickening features (Leung criteria): nodular, >1 cm thick, circumferential, involvement of mediastinal pleura; mesothelioma: asbestos history, unilateral, progressive encasement; metastases: breast, lung, ovary most common",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "severity": {
+      "type": "string",
+      "title": "Severity",
+      "description": "Extent of pleural thickening and degree of volume loss",
+      "enum": [
+        "Mild (focal, no volume loss)",
+        "Moderate (extensive, mild volume loss)",
+        "Severe (fibrothorax, significant volume loss)"
+      ],
+      "default": "Mild",
+      "x-clinicalSignificance": "Fibrothorax causes severe ipsilateral volume loss, mediastinal shift toward the affected side, and significant restrictive lung disease; surgical decortication may be required to restore lung function",
+      "x-notes": "Fibrothorax: opaque hemithorax with ipsilateral mediastinal shift, rib crowding, and elevated hemidiaphragm; distinguish from collapse (no air bronchograms, history of prior pleural infection or haemothorax)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

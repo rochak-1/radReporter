@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pleura",
+  "type": "object",
+  "properties": {
+    "assessability": {
+      "type": "string",
+      "title": "Assessability",
+      "description": "Overall assessability of the pleural surfaces on the current radiograph",
+      "enum": [
+        "Assessable",
+        "Limited (technical factors)",
+        "Limited (overlying pathology)",
+        "Non-assessable"
+      ],
+      "default": "Assessable",
+      "x-clinicalSignificance": "Pleural assessment is limited by patient position, rotation, and overlying pulmonary pathology; supine films obscure pleural effusions which layer posteriorly; explicitly stating limitation prevents missed pleural disease",
+      "x-notes": "Erect PA CXR is optimal for pleural assessment; lateral decubitus view detects effusions as small as 50 mL; ultrasound is the gold standard for bedside pleural assessment",
+      "x-tier": "Extended"
+    },
+    "cardioPhrenicAngle": {
+      "title": "Cardiophrenic Angle",
+      "description": "Assessment of the cardiophrenic angles for abnormal soft tissue or lucency",
+      "x-clinicalSignificance": "Cardiophrenic angle fullness may represent pericardial fat pad, Morgagni hernia, lymphadenopathy, or pericardial cyst; lucency suggests herniated bowel or fat",
+      "x-notes": "Morgagni hernia typically presents as right cardiophrenic angle mass; pericardial cyst is smooth and well-defined",
+      "type": "string",
+      "enum": [
+        "Bilaterally Normal",
+        "Soft tissue fullness on right",
+        "Soft tissue fullness on left",
+        "Lucency on right",
+        "Lucency on left"
+      ],
+      "default": "Bilaterally Normal"
+    },
+    "costoPhrenicAngle": {
+      "title": "Costophrenic Angle Sharpness",
+      "description": "Sharpness of the lateral costophrenic angles bilaterally",
+      "x-clinicalSignificance": "Blunting of the costophrenic angle suggests pleural effusion (>200 mL), pleural thickening, or adjacent consolidation; obliteration implies larger volume or chronic change",
+      "x-notes": "Lateral CXR costophrenic angle blunts with as little as 50 mL; PA view requires ~200 mL; differentiate effusion from pleural thickening by decubitus view",
+      "type": "string",
+      "enum": [
+        "Sharp bilateral",
+        "Blunted right",
+        "Blunted left",
+        "Blunted bilateral",
+        "Obliterated right",
+        "Obliterated left",
+        "Obliterated bilateral"
+      ],
+      "default": "Sharp bilateral"
+    }
+  },
+  "required": [
+    "assessability",
+    "cardioPhrenicAngle",
+    "costoPhrenicAngle"
+  ]
+}

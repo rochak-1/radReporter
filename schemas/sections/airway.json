@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Airway",
+  "type": "object",
+  "properties": {
+    "trachealPosition": {
+      "type": "string",
+      "title": "Tracheal Position",
+      "description": "Midline position of the trachea relative to the spinous processes at the thoracic inlet",
+      "enum": [
+        "Midline",
+        "Deviated left",
+        "Deviated right"
+      ],
+      "default": "Midline",
+      "x-clinicalSignificance": "Tracheal deviation indicates mediastinal shift from mass effect (pushed) or volume loss (pulled); guides urgent management",
+      "x-notes": "Pushed: tension pneumothorax, large effusion, mass; Pulled: lobar collapse, fibrosis, pneumonectomy",
+      "x-tier": "Default"
+    },
+    "trachealDeviationDegree": {
+      "title": "Tracheal Deviation Degree",
+      "description": "Estimated degree of tracheal displacement from midline",
+      "type": "string",
+      "enum": [
+        "None",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "default": "None"
+    },
+    "trachealContour": {
+      "type": "string",
+      "title": "Tracheal Contour",
+      "description": "Assessment of tracheal wall regularity and luminal contour",
+      "enum": [
+        "Normal",
+        "Narrowed",
+        "Widened",
+        "Irregular",
+        "Displaced"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Tracheal narrowing may indicate extrinsic compression or intrinsic lesion compromising airway patency",
+      "x-notes": "Scabbard trachea in COPD; subglottic narrowing in croup; extrinsic compression from goitre, lymphadenopathy, or vascular anomaly",
+      "x-tier": "Default"
+    },
+    "carinaAngle": {
+      "type": "string",
+      "title": "Carina Angle",
+      "description": "Assessment of the subcarinal angle and carinal morphology",
+      "enum": [
+        "Normal (<70°)",
+        "Widened (≥70°)",
+        "Not assessable"
+      ],
+      "default": "Normal (<70°)",
+      "x-clinicalSignificance": "Carinal widening suggests left atrial enlargement, subcarinal lymphadenopathy, or central mass displacing the carina",
+      "x-notes": "Widened carina: mitral valve disease, lymphoma, metastatic nodes, central bronchogenic carcinoma",
+      "x-tier": "Default"
+    }
+  },
+  "required": [
+    "trachealPosition",
+    "trachealContour",
+    "carinaAngle"
+  ]
+}

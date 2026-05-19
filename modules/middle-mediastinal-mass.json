@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "middle-mediastinal-mass",
+  "title": "Middle Mediastinal Mass",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a mass or abnormal opacity in the middle (visceral) mediastinal compartment",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Middle mediastinal masses are most commonly due to lymphadenopathy or vascular abnormalities; identification is critical as causes range from benign infection to malignancy",
+      "x-notes": "Middle mediastinum contains: heart, pericardium, trachea, main bronchi, lymph nodes, and great vessels; most “masses” are actually enlarged lymph nodes or vascular enlargement",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying a middle mediastinal mass on CXR",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Middle mediastinal abnormalities can be subtle and obscured by cardiac silhouette; low confidence should prompt CT for clarification",
+      "x-notes": "Hilar overlay sign and silhouette sign are key tools; loss of normal hilar contours suggests pathology",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of the middle mediastinal abnormality relative to midline",
+      "enum": [
+        "Bilateral",
+        "Right hilar",
+        "Left hilar",
+        "Midline",
+        "Indeterminate"
+      ],
+      "default": "Bilateral",
+      "x-clinicalSignificance": "Laterality helps narrow differential; bilateral hilar enlargement suggests systemic disease (e.g., sarcoidosis), while unilateral suggests malignancy or infection",
+      "x-notes": "Bilateral hilar: sarcoidosis, lymphoma; Unilateral: bronchogenic carcinoma, TB lymphadenopathy; Midline: vascular enlargement, subcarinal nodes",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Specific anatomical location within the middle mediastinum",
+      "enum": [
+        "Hilar",
+        "Subcarinal",
+        "Paratracheal",
+        "Aortopulmonary window",
+        "Cardiophrenic angle",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Precise location refines diagnosis and guides further imaging and biopsy approach",
+      "x-notes": "Right paratracheal: lymphoma, metastasis; Subcarinal: infection, malignancy; AP window: lymphoma, metastatic nodes; Cardiophrenic: pericardial fat pad, cyst",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Estimated maximum dimension of the middle mediastinal mass or nodal enlargement on CXR",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size correlates with disease burden; large nodal masses increase suspicion for malignancy and may cause airway or vascular compression",
+      "x-notes": "Lymph nodes >10 mm short axis on CT are considered enlarged; bulky mediastinal lymphadenopathy suggests lymphoma or metastatic disease",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour of the middle mediastinal mass or hilar enlargement",
+      "enum": [
+        "Well-defined",
+        "Lobulated",
+        "Irregular",
+        "Indistinct",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Smooth or well-defined margins may suggest benign or vascular causes; lobulated or irregular contours raise suspicion for malignancy or conglomerate lymphadenopathy",
+      "x-notes": "Lobulated hilar mass: lymphoma; Irregular: metastatic nodes; Smooth enlargement: vascular causes (pulmonary artery hypertension)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcification": {
+      "type": "string",
+      "title": "Calcification",
+      "description": "Presence of calcification within the middle mediastinal mass or lymph nodes",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Calcified lymph nodes often indicate prior granulomatous infection rather than active malignancy",
+      "x-notes": "Eggshell calcification: silicosis, sarcoidosis; Dense calcification: healed TB; Malignant nodes rarely calcify unless treated",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "airwayInvolvement": {
+      "type": "string",
+      "title": "Airway Involvement",
+      "description": "Evidence of tracheal or bronchial narrowing or displacement",
+      "enum": [
+        "Absent",
+        "Tracheal deviation",
+        "Bronchial narrowing",
+        "Carinal widening",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Airway involvement indicates mass effect and may lead to respiratory compromise; requires urgent evaluation",
+      "x-notes": "Carinal angle >90° suggests subcarinal lymphadenopathy; bronchial narrowing seen in malignancy or TB; tracheal deviation suggests large mass or vascular cause",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "vascularFeatures": {
+      "type": "string",
+      "title": "Vascular Features",
+      "description": "Evidence of vascular enlargement or abnormal contour",
+      "enum": [
+        "Normal",
+        "Pulmonary artery enlargement",
+        "Aortic enlargement",
+        "SVC enlargement",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Vascular causes are a major component of middle mediastinal abnormalities and must be differentiated from true masses",
+      "x-notes": "Pulmonary artery enlargement: pulmonary hypertension; Aortic enlargement: aneurysm; SVC prominence: obstruction or congestion",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedFeatures": {
+      "type": "array",
+      "title": "Associated Features",
+      "description": "Radiographic features associated with the middle mediastinal abnormality",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "Hilar enlargement",
+          "Lung mass",
+          "Collapse",
+          "Pleural effusion",
+          "Cavitation",
+          "Interstitial changes"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated findings help differentiate infectious, inflammatory, and malignant causes and guide urgency of management",
+      "x-notes": "Hilar + lung mass: bronchogenic carcinoma; Hilar + cavitation: TB; Bilateral hilar + interstitial pattern: sarcoidosis; Effusion: malignancy or infection",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "endotracheal-tube",
+  "title": "Endotracheal Tube",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of an endotracheal tube visible on the radiograph",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Confirms ETT placement; mandatory check on every post-intubation CXR to prevent ventilator-associated complications",
+      "x-notes": "ETT may be confused with nasogastric tube if cuff not visible; trace entire course to confirm airway vs oesophageal position",
+      "x-tier": "Module"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Position of the ETT tip relative to the carina",
+      "enum": [
+        "Satisfactory (3–7 cm above carina)",
+        "High (>7 cm above carina)",
+        "Low (<3 cm above carina)",
+        "At carina",
+        "Right mainstem intubation",
+        "Left mainstem intubation",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Malpositioned ETT causes inadequate ventilation (too high) or right mainstem selective intubation leading to left lung collapse and hypoxia (too low)",
+      "x-notes": "Carina typically projects at T4–T5 level; neck flexion moves ETT tip down ~2 cm; neck extension moves tip up ~2 cm; always note head/neck position",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "cuffStatus": {
+      "type": "string",
+      "title": "Cuff Status",
+      "description": "Radiographic appearance of the ETT cuff if visible",
+      "enum": [
+        "Not visible",
+        "Normally inflated",
+        "Overdistended",
+        "Herniated"
+      ],
+      "default": "Not visible",
+      "x-clinicalSignificance": "Overdistended cuff causes tracheal wall pressure necrosis and tracheomalacia; herniated cuff may obstruct the airway lumen",
+      "x-notes": "Cuff width should not exceed tracheal inner diameter; widened cuff shadow warrants pressure check",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "recommendation": {
+      "type": "string",
+      "title": "Recommendation",
+      "description": "Clinical action recommended based on ETT position assessment",
+      "enum": [
+        "No change required",
+        "Advance ETT",
+        "Withdraw ETT",
+        "Urgent repositioning",
+        "Clinical correlation advised"
+      ],
+      "default": "No change required",
+      "x-clinicalSignificance": "Directs immediate bedside action to optimise ventilation and prevent positional complications",
+      "x-notes": "Right mainstem intubation requires immediate withdrawal; document tip position in centimetres from teeth if available in clinical notes",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

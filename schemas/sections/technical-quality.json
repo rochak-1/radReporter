@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Technical Quality",
+  "type": "object",
+  "properties": {
+    "projection": {
+      "type": "string",
+      "title": "Projection",
+      "description": "Radiographic projection used for acquisition",
+      "enum": [
+        "PA",
+        "AP",
+        "Lateral",
+        "AP Supine",
+        "AP Semi-erect",
+        "Decubitus"
+      ],
+      "default": "PA",
+      "x-clinicalSignificance": "AP and supine projections alter apparent cardiac size, mediastinal width, and diaphragm position; must be factored in all interpretations",
+      "x-notes": "AP magnifies cardiac silhouette by ~15–20%; supine position redistributes pulmonary vascularity mimicking congestion",
+      "x-tier": "Default"
+    },
+    "adequacy": {
+      "title": "Adequacy",
+      "description": "Overall technical acceptability of the radiograph for diagnostic interpretation",
+      "type": "string",
+      "enum": [
+        "Adequate",
+        "Inadequate",
+        "Limited"
+      ],
+      "default": "Adequate"
+    },
+    "rotation": {
+      "title": "Rotation",
+      "description": "Assessment of patient rotation based on clavicular head symmetry relative to spinous processes",
+      "type": "string",
+      "enum": [
+        "None",
+        "Right Rotated",
+        "Left Rotated"
+      ],
+      "default": "None"
+    },
+    "inspiration": {
+      "title": "Inspiration",
+      "description": "Degree of inspiratory effort based on rib count above the right hemidiaphragm",
+      "type": "string",
+      "enum": [
+        "Adequate (≥6 anterior; ≥10 posterior ribs)",
+        "Inadequate",
+        "Hyperinflated"
+      ],
+      "default": "Adequate (≥6 anterior; ≥10 posterior ribs)"
+    },
+    "exposurePenetration": {
+      "title": "Exposure / Penetration",
+      "description": "Adequacy of X-ray penetration as assessed by visibility of thoracic spine through cardiac silhouette",
+      "type": "string",
+      "enum": [
+        "Adequate",
+        "Underpenetrated",
+        "Overpenetrated"
+      ],
+      "default": "Adequate"
+    },
+    "fieldOfViewInclusion": {
+      "title": "Field of View Inclusion",
+      "description": "Assessment of anatomical completeness within the radiographic field",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Complete",
+          "Lung apices excluded",
+          "Costophrenic angles excluded",
+          "Lateral chest wall excluded",
+          "Multiple regions excluded"
+        ]
+      },
+      "default": [
+        "Complete"
+      ]
+    },
+    "comparisonImaging": {
+      "title": "Comparison Imaging",
+      "description": "Availability of prior imaging for comparison",
+      "type": "string",
+      "enum": [
+        "Prior available",
+        "No prior available",
+        "Prior from external institution"
+      ],
+      "default": "No prior available"
+    },
+    "recommendationForRepeat": {
+      "title": "Recommendation for Repeat",
+      "description": "Whether a repeat or alternative imaging study is warranted due to technical limitations",
+      "type": "string",
+      "enum": [
+        "Not required",
+        "Repeat CXR recommended",
+        "Consider CT",
+        "Clinical correlation advised"
+      ],
+      "default": "Not required"
+    }
+  },
+  "required": [
+    "projection",
+    "adequacy"
+  ]
+}

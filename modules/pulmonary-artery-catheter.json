@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pulmonary-artery-catheter",
+  "title": "Pulmonary Artery Catheter",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a pulmonary artery (Swan-Ganz) catheter on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "PA catheter enables haemodynamic monitoring including pulmonary artery pressures and wedge pressure; malposition risks pulmonary artery rupture",
+      "x-notes": "PA catheter course: IJ or subclavian → SVC → RA → RV → main PA → branch PA; tip should not be in peripheral wedge position at rest",
+      "x-tier": "Module"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Position of the PA catheter tip relative to central pulmonary vasculature",
+      "enum": [
+        "Satisfactory (proximal PA within pericardial reflection)",
+        "Too peripheral",
+        "Coiled in RV",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Peripheral tip position risks pulmonary artery rupture and infarction especially with balloon inflation; RV coiling causes arrhythmia",
+      "x-notes": "Tip should not extend beyond the medial third of either lung field; peripheral migration is common and must be checked on every CXR",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

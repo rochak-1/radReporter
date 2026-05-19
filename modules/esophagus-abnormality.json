@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "esophagus-abnormality",
+  "title": "Esophagus Abnormality",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of abnormal esophageal contour, dilation, air-fluid level, or displacement on chest X-ray",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Esophageal abnormalities on CXR may indicate motility disorders, obstruction, malignancy, or extrinsic compression requiring further evaluation (CT or contrast swallow)",
+      "x-notes": "Normal esophagus is usually not visible unless air-filled; visibility often implies pathology",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying esophageal abnormality",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Low confidence findings may require confirmatory imaging such as barium swallow or CT",
+      "x-notes": "Subtle retrocardiac lucency or mediastinal contour change can mimic other structures",
+      "x-tier": "Module"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Anatomical segment of esophagus involved",
+      "enum": [
+        "Cervical",
+        "Upper thoracic",
+        "Mid thoracic",
+        "Lower thoracic",
+        "Gastroesophageal junction",
+        "Diffuse",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Location helps differentiate causes such as proximal strictures vs distal achalasia or malignancy",
+      "x-notes": "Distal involvement: achalasia, carcinoma; proximal: webs, strictures",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "lateralityPosition": {
+      "type": "string",
+      "title": "Laterality / Position",
+      "description": "Deviation or displacement of esophagus relative to midline",
+      "enum": [
+        "Midline",
+        "Deviated right",
+        "Deviated left",
+        "Posterior displacement",
+        "Anterior displacement",
+        "Indeterminate"
+      ],
+      "default": "Midline",
+      "x-clinicalSignificance": "Deviation suggests extrinsic compression by mediastinal masses, vascular anomalies, or cardiomegaly",
+      "x-notes": "Left deviation: aortic pathology; right deviation: left atrial enlargement",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "dilatation": {
+      "type": "string",
+      "title": "Dilatation",
+      "description": "Degree of esophageal dilatation",
+      "enum": [
+        "None",
+        "Mild",
+        "Moderate",
+        "Severe",
+        "Indeterminate"
+      ],
+      "default": "None",
+      "x-clinicalSignificance": "Dilated esophagus suggests obstruction or motility disorder and risk of aspiration",
+      "x-notes": "Achalasia: marked dilation with air-fluid level; scleroderma: patulous esophagus",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "airFluidLevel": {
+      "type": "string",
+      "title": "Air-Fluid Level",
+      "description": "Presence of air-fluid level within esophagus",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Air-fluid level indicates stasis and obstruction, increasing aspiration risk",
+      "x-notes": "Seen in achalasia, obstructing carcinoma, or severe dysmotility",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "wallContour": {
+      "type": "string",
+      "title": "Wall Contour",
+      "description": "Appearance of esophageal margins",
+      "enum": [
+        "Smooth",
+        "Irregular",
+        "Nodular",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Irregular or nodular contour raises suspicion for malignancy or severe inflammation",
+      "x-notes": "Irregular: carcinoma; smooth tapering: achalasia (“bird-beak” on contrast studies)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Maximum visible diameter of esophagus",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size helps assess severity of dilation and guides urgency of further evaluation",
+      "x-notes": "Diameter >30 mm suggests significant dilation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "compressionEffect": {
+      "type": "string",
+      "title": "Compression Effect",
+      "description": "Evidence of mass effect on adjacent structures (trachea, heart)",
+      "enum": [
+        "None",
+        "Tracheal deviation",
+        "Cardiac border displacement",
+        "Bronchial compression",
+        "Indeterminate"
+      ],
+      "default": "None",
+      "x-clinicalSignificance": "Compression indicates large esophageal pathology or external mass requiring urgent assessment",
+      "x-notes": "Large dilated esophagus may compress trachea; mediastinal tumors may mimic esophageal pathology",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedFindings": {
+      "type": "array",
+      "title": "Associated Findings",
+      "description": "Additional radiographic features associated with esophageal abnormality",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "Mediastinal widening",
+          "Lung aspiration changes",
+          "Pleural effusion",
+          "Hiatal hernia",
+          "Mass lesion"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated findings help differentiate primary esophageal disease from systemic or adjacent pathology",
+      "x-notes": "Hiatal hernia: retrocardiac air-fluid level; aspiration: basal infiltrates; mediastinal widening: malignancy",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

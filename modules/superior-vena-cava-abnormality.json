@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "superior-vena-cava-abnormality",
+  "title": "Superior Vena Cava Abnormality",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of abnormal contour, widening, or obscuration of the superior vena cava (SVC) on chest X-ray",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "SVC abnormalities may indicate obstruction, thrombosis, or external compression, potentially leading to SVC syndrome which is a clinical emergency",
+      "x-notes": "Normal SVC is not distinctly outlined; visibility or contour change often implies pathology",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying SVC abnormality",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Low confidence requires further imaging (contrast-enhanced CT) to confirm SVC involvement",
+      "x-notes": "SVC borders may be obscured by overlapping mediastinal structures",
+      "x-tier": "Module"
+    },
+    "contour": {
+      "type": "string",
+      "title": "Contour",
+      "description": "Appearance of the SVC margin",
+      "enum": [
+        "Normal",
+        "Bulging",
+        "Lobulated",
+        "Irregular",
+        "Indistinct"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Abnormal contour suggests mass effect, thrombosis, or vascular dilation",
+      "x-notes": "Lobulated/irregular contour: external compression (tumor, lymph nodes); smooth bulge: vascular dilation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "width": {
+      "type": "string",
+      "title": "Width",
+      "description": "Apparent width of the SVC on CXR",
+      "enum": [
+        "Normal",
+        "Mildly widened",
+        "Moderately widened",
+        "Severely widened",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Widening suggests obstruction, thrombosis, or increased venous pressure",
+      "x-notes": "SVC widening may be subtle; comparison with prior imaging is useful",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "patency": {
+      "type": "string",
+      "title": "Patency",
+      "description": "Degree of SVC patency inferred from radiographic appearance",
+      "enum": [
+        "Patent",
+        "Partially obstructed",
+        "Completely obstructed",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Obstruction of SVC leads to impaired venous return and development of collateral circulation; complete obstruction is an emergency",
+      "x-notes": "Causes include malignancy (lung cancer, lymphoma), thrombosis (catheter-related)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "collateralVessels": {
+      "type": "string",
+      "title": "Collateral Vessels",
+      "description": "Presence of collateral venous circulation",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Collateral formation indicates chronic SVC obstruction and compensatory venous drainage",
+      "x-notes": "Seen as dilated azygos vein or chest wall veins; suggests long-standing obstruction",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedMediastinalFindings": {
+      "type": "array",
+      "title": "Associated Mediastinal Findings",
+      "description": "Associated mediastinal abnormalities contributing to SVC changes",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "Mediastinal mass",
+          "Hilar lymphadenopathy",
+          "Right paratracheal widening",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated findings help identify cause of SVC abnormality and guide management urgency",
+      "x-notes": "Right paratracheal mass is classic for SVC compression; lymphoma and bronchogenic carcinoma are common causes",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "trachealDeviation": {
+      "type": "string",
+      "title": "Tracheal Deviation",
+      "description": "Deviation of trachea due to SVC-related mass effect",
+      "enum": [
+        "None",
+        "Deviated right",
+        "Deviated left",
+        "Indeterminate"
+      ],
+      "default": "None",
+      "x-clinicalSignificance": "Tracheal deviation indicates significant mediastinal mass effect and may compromise airway",
+      "x-notes": "Often due to large tumors compressing both SVC and trachea",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "severity": {
+      "type": "string",
+      "title": "Severity",
+      "description": "Overall severity of SVC abnormality based on extent of radiographic findings",
+      "enum": [
+        "Mild",
+        "Moderate",
+        "Severe",
+        "Indeterminate"
+      ],
+      "default": "Mild",
+      "x-clinicalSignificance": "Severity correlates with risk of SVC syndrome and guides urgency of intervention",
+      "x-notes": "Severe cases often show marked mediastinal widening, collateral vessels, and airway deviation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedFeatures": {
+      "type": "array",
+      "title": "Associated Features",
+      "description": "Additional radiographic features linked to SVC abnormality",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "Pleural effusion",
+          "Pulmonary edema",
+          "Upper lobe venous congestion",
+          "Chest wall soft tissue swelling"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated features may indicate complications such as venous congestion or advanced malignancy",
+      "x-notes": "Right-sided pleural effusion common in malignancy; chest wall swelling suggests SVC syndrome",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Diaphragm1",
+  "type": "object",
+  "properties": {
+    "Presence": {
+      "title": "Are the diaphragms present?",
+      "description": "Sure?",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "Presence"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "thoracic-spine-lesion",
+  "title": "Thoracic Spine Lesion",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "vertebralLesion": {
+      "title": "Vertebral Lesion",
+      "description": "Presence of a lytic or sclerotic vertebral lesion visible on CXR",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "Vertebral lytic lesions in adults favour metastatic disease; sclerotic lesions favour prostate or breast metastasis or lymphoma; pedicle destruction (winking owl sign) is a specific sign of metastasis",
+      "x-notes": "Pedicle destruction is best seen on AP view; absence of a pedicle (winking owl) is a highly specific sign of vertebral metastasis; MRI whole spine required"
+    },
+    "type": {
+      "title": "Lesion Type",
+      "description": "Radiographic character of the non-traumatic rib lesion",
+      "type": "string",
+      "enum": ["Lytic", "Sclerotic", "Mixed lytic-sclerotic", "Expansile", "Periosteal reaction", "Soft tissue component", "Indeterminate"],
+      "default": "Indeterminate"
+    },
+    "level": {
+      "title": "Level",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"]
+      }
+    }
+  },
+  "required": ["vertebralLesion"]
+}

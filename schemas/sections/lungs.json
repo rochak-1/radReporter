@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lungs",
+  "type": "object",
+  "properties": {
+    "assessability": {
+      "type": "string",
+      "title": "Assessability",
+      "description": "Overall assessability of the lung parenchyma on the current radiograph",
+      "enum": [
+        "Assessable",
+        "Limited (technical factors)",
+        "Limited (overlying pathology)",
+        "Limited (rotation)",
+        "Non-assessable"
+      ],
+      "default": "Assessable",
+      "x-clinicalSignificance": "Parenchymal assessment is critically dependent on image quality, inspiration, and projection; explicitly stating limitation prevents overcalling or missing significant pathology",
+      "x-notes": "Retrocardiac and retro-diaphragmatic regions are consistently poorly visualised on PA CXR; lateral view and CT significantly improve parenchymal assessment in these zones",
+      "x-tier": "Default"
+    },
+    "lungVolumes": {
+      "type": "string",
+      "title": "Lung Volumes",
+      "description": "Overall assessment of lung volumes based on rib count and diaphragm position",
+      "enum": [
+        "Normal",
+        "Reduced bilateral",
+        "Reduced unilateral",
+        "Hyperinflated bilateral",
+        "Hyperinflated unilateral",
+        "Asymmetric"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Reduced lung volumes indicate restrictive pathology, poor inspiratory effort, or neuromuscular disease; unilateral volume loss implies lobar collapse, fibrosis, or pneumonectomy; hyperinflation indicates obstructive disease",
+      "x-notes": "Normal: ≥6 anterior ribs or ≥10 posterior ribs above right hemidiaphragm; Bilateral reduced: poor effort, fibrosis, neuromuscular disease; Unilateral reduced: collapse, surgical resection, fibrosis",
+      "x-tier": "Default"
+    },
+    "lungLucency": {
+      "type": "string",
+      "title": "Lung Lucency",
+      "description": "Overall assessment of lung lucency bilaterally",
+      "enum": [
+        "Normal",
+        "Increased bilateral",
+        "Increased unilateral",
+        "Decreased bilateral",
+        "Decreased unilateral",
+        "Asymmetric"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Increased lucency indicates air trapping, bullous disease, or pneumothorax; decreased lucency reflects airspace opacification, pleural disease, or technical underpenetration; asymmetric lucency is a red flag requiring systematic evaluation",
+      "x-notes": "Unilateral hyperlucency: pneumothorax, Swyer-James, compensatory hyperinflation, contralateral pleural effusion; Bilateral increased: COPD, asthma; Asymmetric decreased: effusion, consolidation, collapse",
+      "x-tier": "Default"
+    }
+  },
+  "required": [
+    "assessability",
+    "lungVolumes",
+    "lungLucency"
+  ]
+}

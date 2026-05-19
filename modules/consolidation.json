@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "consolidation",
+  "title": "Consolidation",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of homogeneous or heterogeneous airspace opacification consistent with alveolar filling",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Consolidation indicates alveolar airspace filling by fluid, pus, blood, or cells; aetiology ranges from infection to malignancy to haemorrhage; clinical context and distribution are essential for narrowing the differential",
+      "x-notes": "Air bronchograms within consolidation confirm airspace disease with patent central airways; absence of air bronchograms in dense opacity suggests collapse, effusion, or mass rather than consolidation",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in the identification of consolidation",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Low confidence should prompt CT for definitive characterisation; early consolidation, atypical distribution, and overlying structures reduce CXR reliability",
+      "x-notes": "Retrocardiac and retro-diaphragmatic consolidation is frequently missed on PA CXR; silhouette sign with loss of cardiac or diaphragmatic border is a key secondary indicator",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of consolidation",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral consolidation narrows the differential toward diffuse processes including pulmonary oedema, ARDS, atypical pneumonia, pulmonary haemorrhage, and aspiration; unilateral favours lobar pneumonia or aspiration",
+      "x-notes": "Bilateral consolidation in an ICU patient: ARDS, ventilator-associated pneumonia, pulmonary oedema; community setting: viral pneumonitis, atypical pneumonia, aspiration",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "array",
+      "title": "Zone",
+      "description": "Lung zone(s) affected by consolidation",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Upper",
+          "Mid",
+          "Lower",
+          "Perihilar",
+          "Diffuse",
+          "Multizone"
+        ]
+      },
+      "default": [
+        "Lower"
+      ],
+      "x-clinicalSignificance": "Zone distribution guides aetiology: lower zone consolidation favours bacterial pneumonia and aspiration; upper zone favours tuberculosis and aspiration in ambulant patients; perihilar bat-wing consolidation is classic for pulmonary oedema and Pneumocystis pneumonia",
+      "x-notes": "Upper zone: TB, aspiration (ambulant), eosinophilic pneumonia; Lower zone: bacterial pneumonia, aspiration (supine), cardiac failure; Perihilar: pulmonary oedema, PCP; Peripheral: cryptogenic organising pneumonia, eosinophilic pneumonia",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "distributionPattern": {
+      "type": "string",
+      "title": "Distribution Pattern",
+      "description": "Anatomical distribution pattern of consolidation",
+      "enum": [
+        "Lobar",
+        "Segmental",
+        "Subsegmental",
+        "Patchy",
+        "Confluent",
+        "Bilateral perihilar",
+        "Peripheral",
+        "Diffuse"
+      ],
+      "default": "Lobar",
+      "x-clinicalSignificance": "Distribution pattern is the single most diagnostically useful feature of consolidation; lobar consolidation strongly favours bacterial pneumonia; peripheral bilateral favours cryptogenic organising pneumonia or eosinophilic pneumonia",
+      "x-notes": "Lobar: bacterial pneumonia (Streptococcus pneumoniae); Patchy bilateral: atypical pneumonia, viral; Perihilar: pulmonary oedema, PCP; Peripheral: COP, eosinophilic pneumonia; Diffuse: ARDS, haemorrhage",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "airBronchograms": {
+      "type": "string",
+      "title": "Air Bronchograms",
+      "description": "Presence of air bronchograms within the consolidation",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Present",
+      "x-clinicalSignificance": "Air bronchograms confirm airspace consolidation with patent central airways; their absence in a dense opacity suggests collapse, effusion, or obstructive atelectasis; static air bronchograms in a non-resolving opacity suggest post-obstructive consolidation",
+      "x-notes": "Air bronchograms absent: pleural effusion, complete lobar collapse, endobronchial obstruction; Fluid bronchograms (mucus-filled): suggest obstructive pneumonia distal to endobronchial lesion",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "silhouetteSign": {
+      "type": "string",
+      "title": "Silhouette Sign",
+      "description": "Loss of normal border between consolidation and adjacent mediastinal or diaphragmatic structure",
+      "enum": [
+        "Absent",
+        "Right heart border (RML",
+        "medial segment)",
+        "Left heart border (lingula)",
+        "Right hemidiaphragm (RLL)",
+        "Left hemidiaphragm (LLL)",
+        "Aortic knuckle (LUL)",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "The silhouette sign localises consolidation to specific lobes and segments by identifying which anatomical border is lost; it is the primary tool for anatomical localisation of airspace disease on CXR",
+      "x-notes": "Right heart border loss: right middle lobe or medial segment; Left heart border loss: lingula; Right hemidiaphragm loss: right lower lobe; Left hemidiaphragm loss: left lower lobe; Aortic knuckle loss: left upper lobe apicoposterior segment",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "lobarInvolvement": {
+      "type": "array",
+      "title": "Lobar Involvement",
+      "description": "Specific lobe(s) involved by consolidation",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Right upper lobe",
+          "Right middle lobe",
+          "Right lower lobe",
+          "Left upper lobe",
+          "Lingula",
+          "Left lower lobe",
+          "Multiple lobes",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "Indeterminate"
+      ],
+      "x-clinicalSignificance": "Lobar localisation determines the anatomical drainage position for physiotherapy, guides bronchoscopic evaluation for non-resolving consolidation, and helps identify the responsible bronchopulmonary segment",
+      "x-notes": "Right lower lobe most common site for aspiration pneumonia; right upper lobe consolidation with volume loss raises concern for post-obstructive collapse from endobronchial lesion or reactivation TB",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "acuity": {
+      "type": "string",
+      "title": "Acuity",
+      "description": "Estimated temporal acuity of consolidation based on clinical context and prior imaging",
+      "enum": [
+        "New",
+        "Progressive",
+        "Stable",
+        "Resolving",
+        "Chronic (>6 weeks)",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Non-resolving consolidation beyond 6 weeks despite appropriate treatment mandates CT and bronchoscopic evaluation to exclude underlying malignancy, organising pneumonia, or endobronchial obstruction",
+      "x-notes": "Consolidation persisting >6 weeks: organising pneumonia, obstructive pneumonia (endobronchial lesion), pulmonary infarction, lymphoma, bronchoalveolar carcinoma (now termed lepidic adenocarcinoma)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

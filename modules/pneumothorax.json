@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pneumothorax",
+  "title": "Pneumothorax",
+  "parentSection": "pleura",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of pleural air on the current radiograph",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pneumothorax causes ipsilateral lung collapse and, if under tension, contralateral mediastinal shift with cardiovascular compromise; a life-threatening emergency requiring immediate recognition and management",
+      "x-notes": "CXR in expiration may improve detection of small pneumothorax; supine films show deep sulcus sign rather than apical pleural line; always check the lung apex, lateral costophrenic angle, and mediastinal border",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in the diagnosis of pneumothorax",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Low confidence warrants expiratory CXR or CT; skin folds, clothing artefacts, and bullae may mimic pneumothorax; misdiagnosis of pneumothorax can lead to unnecessary chest drain insertion",
+      "x-notes": "Skin fold: does not follow pleural line, lung markings visible beyond the line; Bulla: concave inner margin, no lung markings beyond; CT chest is gold standard when diagnosis uncertain",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pneumothorax",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral simultaneous pneumothorax is rare and suggests underlying lung disease, barotrauma, or connective tissue disorder; requires bilateral chest drain insertion",
+      "x-notes": "Bilateral pneumothorax: Marfan syndrome, Langerhans cell histiocytosis, lymphangioleiomyomatosis, barotrauma in ventilated patients; immediate bilateral decompression required",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Estimated size of pneumothorax based on inter-pleural distance at hilum level",
+      "enum": [
+        "Small (<2 cm interpleural distance at hilum)",
+        "Large (≥2 cm interpleural distance at hilum)",
+        "Complete",
+        "Indeterminate"
+      ],
+      "default": "Small",
+      "x-clinicalSignificance": "BTS guidelines use 2 cm interpleural distance at the hilum as the threshold for intervention; large pneumothorax in a symptomatic patient requires aspiration or chest drain; complete collapse requires urgent drainage",
+      "x-notes": "BTS 2010 criteria: >2 cm or symptomatic = intervention; primary spontaneous pneumothorax <2 cm in asymptomatic patient may be managed conservatively with observation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "tensionFeaturesPresent": {
+      "type": "array",
+      "title": "Tension Features Present",
+      "description": "Specific radiographic features of tension pneumothorax identified",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Contralateral mediastinal shift",
+          "Ipsilateral hemidiaphragm depression",
+          "Complete ipsilateral lung collapse",
+          "Contralateral lung compression",
+          "Tracheal deviation away from pneumothorax"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Each additional feature increases the urgency of intervention; tracheal deviation with complete collapse and contralateral shift is the full tension picture requiring immediate decompression",
+      "x-notes": "Tension pneumothorax may occur with relatively small volume of air in a ventilated patient due to positive pressure ventilation continuously expanding the pleural space",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "hydropneumothorax": {
+      "type": "string",
+      "title": "Hydropneumothorax",
+      "description": "Presence of both air and fluid in the pleural space producing a horizontal air-fluid level",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Hydropneumothorax indicates concurrent pleural fluid and air; causes include empyema with bronchopleural fistula, haemopneumothorax, or iatrogenic; horizontal air-fluid level is pathognomonic",
+      "x-notes": "Horizontal air-fluid level in pleural space: distinguishes hydropneumothorax from effusion alone; causes: trauma (haemopneumothorax), bronchopleural fistula, oesophageal perforation (Boerhaave), post-procedural",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

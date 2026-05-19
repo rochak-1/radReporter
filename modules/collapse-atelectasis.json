@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "collapse-atelectasis",
+  "title": "Collapse / Atelectasis",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of lung collapse or atelectasis identified on CXR",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Lobar collapse indicates obstructive or compressive aetiology; post-obstructive collapse in an adult smoker mandates endobronchial lesion exclusion; subsegmental atelectasis is common and usually clinically insignificant",
+      "x-notes": "Lobar collapse signs: displacement of fissures, shift of mediastinum toward the collapsed lobe, elevation of ipsilateral hemidiaphragm, compensatory hyperinflation of remaining lobes",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying collapse vs consolidation vs effusion",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Distinguishing collapse from consolidation is clinically critical; collapse implies volume loss and possible obstructive aetiology requiring bronchoscopy; consolidation implies airspace filling requiring antimicrobial or specific treatment",
+      "x-notes": "CT chest is the definitive modality for differentiating collapse from consolidation and identifying endobronchial obstruction; bronchoscopy is required if CT confirms endobronchial lesion",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of collapse or atelectasis",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral basal atelectasis is common post-operatively and in supine patients; unilateral lobar collapse in a smoker requires malignancy exclusion; right-sided collapse is more common due to right mainstem intubation",
+      "x-notes": "Right-sided collapse more common with ETT malposition; bilateral basal atelectasis: post-operative, poor inspiratory effort, diaphragmatic splinting from pain or ascites",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "description": "Type of atelectasis based on mechanism and extent",
+      "enum": [
+        "Lobar",
+        "Segmental",
+        "Subsegmental (discoid",
+        "platelike)",
+        "Rounded",
+        "Passive (compressive)",
+        "Cicatricial"
+      ],
+      "default": "Subsegmental",
+      "x-clinicalSignificance": "Lobar collapse implies significant volume loss; rounded atelectasis is associated with asbestos exposure and may mimic a mass; cicatricial atelectasis reflects irreversible fibrotic change without acute management implications",
+      "x-notes": "Rounded atelectasis: comet tail sign, associated with pleural disease, asbestos exposure; Subsegmental: post-operative, splinting, mucus plugging; Lobar: endobronchial obstruction, mucus plugging, extrinsic compression",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "lobeInvolved": {
+      "type": "array",
+      "title": "Lobe Involved",
+      "description": "Specific lobe affected by collapse",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Right upper lobe",
+          "Right middle lobe",
+          "Right lower lobe",
+          "Left upper lobe",
+          "Lingula",
+          "Left lower lobe",
+          "Whole lung",
+          "Multiple lobes"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Each lobe has characteristic CXR signs of collapse; recognition of the specific lobe directs bronchoscopic evaluation to the correct bronchial orifice and guides physiotherapy positioning",
+      "x-notes": "RUL: upward fissure displacement, tracheal deviation right; RML: obscured right heart border, horizontal fissure elevation; RLL: obscured right hemidiaphragm, triangular retrocardiac opacity; LUL: veil-like opacity, no sharp border; LLL: retrocardiac triangular opacity, loss of left hemidiaphragm",
+      "x-tier": "Module",
+      "x-trigger": "If Lobar or Segmental"
+    },
+    "volumeLossSigns": {
+      "type": "array",
+      "title": "Volume Loss Signs",
+      "description": "Specific radiographic signs of volume loss identified",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Fissure displacement",
+          "Mediastinal shift toward collapse",
+          "Hemidiaphragm elevation",
+          "Compensatory hyperinflation",
+          "Hilar displacement",
+          "Rib crowding",
+          "None"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Number and degree of volume loss signs correlates with extent of collapse; mediastinal shift toward a collapsed lobe indicates significant volume loss and is a direct sign of lobar or whole-lung collapse",
+      "x-notes": "Mediastinal shift toward collapse distinguishes collapse from consolidation (no shift) and from effusion (shift away); absence of expected volume loss signs in opaque hemithorax suggests effusion or mass rather than collapse",
+      "x-tier": "Module",
+      "x-trigger": "If Lobar or Segmental"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "nasogastric-tube",
+  "title": "Nasogastric Tube",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a nasogastric or orogastric tube on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "NGT position confirmation is mandatory before use; bronchial misplacement with feeding causes aspiration pneumonitis and is potentially fatal",
+      "x-notes": "NGT and ETT may overlie each other; trace full course systematically from nose/mouth to tip; never use tube before position confirmed",
+      "x-tier": "Module"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Final position of the NGT tip",
+      "enum": [
+        "Satisfactory (gastric body",
+        "antrum)",
+        "Oesophageal",
+        "Bronchial",
+        "Duodenal",
+        "Coiled in pharynx",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Bronchial or oesophageal placement with subsequent feeding causes aspiration pneumonitis, pneumonia, or direct pulmonary instillation of feed; immediately life-threatening",
+      "x-notes": "Tip should be clearly below the left hemidiaphragm and to the left of midline; any uncertainty mandates withholding feeds and repeat assessment",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "course": {
+      "type": "string",
+      "title": "Course",
+      "description": "Course of the NGT from insertion site to tip",
+      "enum": [
+        "Midline descent",
+        "Deviated right (possible bronchial)",
+        "Deviated left",
+        "Coiled in oesophagus",
+        "Looped in stomach"
+      ],
+      "default": "Midline descent",
+      "x-clinicalSignificance": "Rightward deviation below the carina is a red flag for right bronchial intubation; deviation should prompt immediate withdrawal before feeds are commenced",
+      "x-notes": "NGT should follow midline, cross diaphragm, and be clearly visible in the gastric shadow; lateral chest view useful if course is uncertain",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "recommendation": {
+      "type": "string",
+      "title": "Recommendation",
+      "description": "Required clinical action based on NGT position assessment",
+      "enum": [
+        "Satisfactory",
+        "Reposition",
+        "Urgent removal",
+        "Clinical correlation and repeat CXR advised"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Explicit recommendation prevents nursing staff from inadvertently using a malpositioned tube; reduces medicolegal risk and patient harm",
+      "x-notes": "pH testing of aspirate is complementary but not sufficient alone; CXR remains gold standard for NGT position confirmation in ICU settings",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

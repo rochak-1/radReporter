@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mediastinum",
+  "type": "object",
+  "properties": {
+    "assessability": {
+      "title": "Assessability",
+      "description": "Overall assessability of the mediastinum on the current radiograph",
+      "x-clinicalSignificance": "Mediastinal assessment is highly sensitive to patient rotation and projection; AP films magnify mediastinal width by 15–20% and limit reliable assessment; rotation shifts trachea and widens the superior mediastinum mimicking pathology",
+      "x-notes": "Rotation is the most common cause of apparent mediastinal widening on CXR; check symmetry of clavicular heads relative to spinous processes before reporting mediastinal width",
+      "type": "string",
+      "enum": [
+        "Assessable",
+        "Limited (rotation)",
+        "Limited (AP projection)",
+        "Limited (overlying pathology)",
+        "Non-assessable"
+      ],
+      "default": "Assessable"
+    },
+    "mediastinalWidth": {
+      "type": "string",
+      "title": "Mediastinal Width",
+      "description": "Assessment of overall mediastinal width on erect PA CXR",
+      "enum": [
+        "Normal",
+        "Widened (>8 cm at aortic knuckle level)",
+        "Borderline",
+        "Not measurable (AP film)"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Mediastinal widening on erect PA CXR is a critical finding requiring aortic dissection exclusion in the acute setting; chronic widening may indicate lymphadenopathy, mass, or vascular ectasia",
+      "x-notes": "Widening >8 cm at aortic arch level on erect PA CXR is the accepted threshold; always exclude rotation first; acute widening with chest pain mandates CT aortography regardless of other features",
+      "x-tier": "Default"
+    },
+    "mediastinalContour": {
+      "type": "string",
+      "title": "Mediastinal Contour",
+      "description": "Assessment of mediastinal border regularity and contour bilaterally",
+      "enum": [
+        "Normal",
+        "Focal bulge right",
+        "Focal bulge left",
+        "Bilateral abnormality",
+        "Lobulated",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Focal mediastinal contour abnormality localises a mass or vascular anomaly to a specific mediastinal compartment; lobulated contour suggests lymphadenopathy or multilobular mass",
+      "x-notes": "Right mediastinal bulge: azygos node, right paratracheal mass, ascending aortic aneurysm; Left mediastinal bulge: aortic knuckle aneurysm, descending aorta, para-aortic nodes, left subclavian artery",
+      "x-tier": "Default"
+    },
+    "mediastinalShift": {
+      "type": "string",
+      "title": "Mediastinal Shift",
+      "description": "Direction of mediastinal displacement from midline",
+      "enum": [
+        "None",
+        "Shifted right",
+        "Shifted left"
+      ],
+      "default": "None",
+      "x-clinicalSignificance": "Mediastinal shift indicates significant intrathoracic mass effect or volume loss; direction of shift relative to the underlying pathology differentiates pushing (effusion, tension) from pulling (collapse, fibrosis) mechanisms",
+      "x-notes": "Shift toward pathology: lobar collapse, fibrothorax, pneumonectomy; Shift away from pathology: large effusion, tension pneumothorax, large mass; no shift with bilateral disease or fixed mediastinum post-surgery",
+      "x-tier": "Default"
+    }
+  },
+  "required": [
+    "mediastinalWidth",
+    "mediastinalContour",
+    "mediastinalShift"
+  ]
+}

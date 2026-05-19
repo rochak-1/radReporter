@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bones",
+  "type": "object",
+  "properties": {
+    "clavicle": {
+      "title": "Clavicle",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormality Present",
+        "Indeterminate"
+      ],
+      "default": "Normal"
+    },
+    "spine": {
+      "title": "Spine",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormality Present",
+        "Indeterminate"
+      ],
+      "default": "Normal"
+    },
+    "sternum": {
+      "title": "Sternum",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormality Present",
+        "Indeterminate"
+      ],
+      "default": "Normal"
+    },
+    "shoulderGirdle": {
+      "title": "Shoulder Girdle",
+      "description": "Assessment of shoulder girdle including dislocation and proximal humerus fracture",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormality Present",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Shoulder girdle abnormalities including dislocation and proximal humerus fracture are detectable on CXR and have important neurovascular implications",
+      "x-notes": "CXR has limited resolution for shoulder pathology; dedicated shoulder series or CT required; glenohumeral dislocation should not be missed on incidental CXR"
+    },
+    "glenohumeralJoint": {
+      "title": "Glenohumeral Joint",
+      "description": "Assessment of the glenohumeral joint relationship",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Anterior dislocation",
+        "Posterior dislocation",
+        "Superior migration of humeral head",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Glenohumeral dislocation missed on CXR leads to delayed reduction; posterior dislocation is notoriously subtle and frequently missed; superior humeral head migration indicates massive rotator cuff tear",
+      "x-notes": "Posterior dislocation: lightbulb sign (humeral head internal rotation); anterior dislocation: humeral head displaced inferior and medial to glenoid; axillary view required to confirm"
+    },
+    "proximalHumerus": {
+      "title": "Proximal Humerus",
+      "description": "Assessment of proximal humeral cortex and trabecular pattern for fracture or lesion",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormality Present",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Proximal humerus fractures are common in osteoporotic elderly patients after falls; lytic lesions in this location frequently represent metastases due to its high red marrow content",
+      "x-notes": "Proximal humerus is a common site for metastases (breast, lung, renal, thyroid); pathological fracture through a lytic lesion requires oncological and orthopaedic co-management"
+    },
+    "vertebralHeightLoss": {
+      "title": "Thoracic Vertebra - Vertebral Height Loss",
+      "description": "Reduction in anterior or posterior vertebral body height suggesting compression or pathological fracture",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present – anterior wedging",
+        "Present – biconcave",
+        "Present – crush",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Vertebral compression fractures reduce pulmonary function through thoracic kyphosis, cause chronic pain, and if pathological, indicate underlying malignancy or metabolic bone disease",
+      "x-notes": "Osteoporotic compression fractures are most common in elderly females; pathological fracture: posterior wall involvement, pedicle destruction, or paravertebral mass are red flag features"
+    },
+    "scoliosis": {
+      "title": "Scoliosis",
+      "description": "Presence and direction of lateral curvature of the thoracic spine",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Mild (<20°)",
+        "Moderate (20-40°)",
+        "Severe (>40°)",
+        "Dextroscoliosis",
+        "Levoscoliosis",
+        "S-shaped"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Severe scoliosis causes restrictive lung disease, reduced respiratory reserve, and altered mediastinal and cardiac position affecting CXR interpretation; progressive curves require orthopaedic surveillance",
+      "x-notes": "Idiopathic adolescent scoliosis most common; levoscoliosis in adults raises concern for underlying pathology (syrinx, tumour); always note if curve is convex right or left"
+    },
+    "kyphosis": {
+      "title": "Kyphosis",
+      "description": "Presence and severity of increased thoracic kyphosis",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Severe kyphosis (gibbus) causes restrictive ventilatory impairment and alters cardiomediastinal silhouette on CXR; associated with osteoporotic fractures, ankylosing spondylitis, and Scheuermann disease",
+      "x-notes": "Gibbus deformity: angular kyphosis at single level suggests old tuberculosis (Pott disease), trauma, or malignancy; smooth kyphosis: osteoporosis, Scheuermann"
+    }
+  },
+  "required": [
+    "clavicle",
+    "spine",
+    "sternum"
+  ]
+}

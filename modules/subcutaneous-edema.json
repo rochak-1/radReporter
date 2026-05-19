@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "subcutaneous-edema",
+  "title": "Subcutaneous Edema",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Increased soft tissue density due to fluid accumulation in subcutaneous tissues, often causing diffuse soft tissue thickening on chest X-ray",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "May indicate systemic fluid overload, trauma, infection, or inflammatory processes; can obscure underlying structures",
+      "x-notes": "Differentiate from subcutaneous emphysema (lucent air vs dense fluid); consider anasarca, cellulitis",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist’s confidence in identifying subcutaneous edema",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "default": "High",
+      "x-clinicalSignificance": "Helps determine reliability of finding and need for clinical correlation or additional imaging",
+      "x-notes": "Low confidence in obese patients or poor-quality films",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side(s) of the body affected by subcutaneous edema",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "Bilateral",
+      "x-clinicalSignificance": "Unilateral edema may suggest localized pathology (e.g., trauma, infection), whereas bilateral suggests systemic causes",
+      "x-notes": "Asymmetry may indicate lymphatic obstruction or venous compromise",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "location": {
+      "type": "array",
+      "title": "Location",
+      "description": "Anatomical distribution of subcutaneous edema",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Chest Wall",
+          "Neck",
+          "Axilla",
+          "Supraclavicular Region",
+          "Diffuse"
+        ]
+      },
+      "default": [
+        "Chest Wall"
+      ],
+      "x-clinicalSignificance": "Helps narrow differential diagnosis based on distribution pattern",
+      "x-notes": "Neck involvement may be associated with superior vena cava obstruction",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "extent": {
+      "type": "string",
+      "title": "Extent",
+      "description": "Degree of spread within the soft tissues",
+      "enum": [
+        "Focal",
+        "Regional",
+        "Diffuse"
+      ],
+      "default": "Diffuse",
+      "x-clinicalSignificance": "Diffuse edema suggests systemic conditions like heart failure, renal failure, or hypoalbuminemia",
+      "x-notes": "Regional edema may indicate localized infection or trauma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "severity": {
+      "type": "string",
+      "title": "Severity",
+      "x-tier": "Module"
+    },
+    "associatedFindings": {
+      "type": "array",
+      "title": "Associated Findings",
+      "description": "Co-existing radiographic findings relevant to edema",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Pleural Effusion",
+          "Cardiomegaly",
+          "Pulmonary Edema",
+          "None"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Association with other findings can indicate systemic disease such as congestive heart failure",
+      "x-notes": "Strongly consider fluid overload states if combined with pleural effusion and cardiomegaly",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

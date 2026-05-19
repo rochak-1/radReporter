@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "soft-tissue-calcification",
+  "title": "Soft tissue calcification",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Calcific density within soft tissues, outside skeletal structures",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Present",
+      "x-clinicalSignificance": "Gates all downstream fields; absence excludes finding",
+      "x-notes": "Ensure not rib/costal cartilage calcification before classifying",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Reporter certainty of the finding on this projection",
+      "enum": [
+        "Definite",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Definite",
+      "x-clinicalSignificance": "Low confidence should prompt additional views or CT correlation",
+      "x-notes": "Oblique views or CT often needed to localise to soft tissue vs bone",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of chest wall or mediastinal soft tissue involved",
+      "enum": [
+        "Right",
+        "Left",
+        "Midline",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Guides clinical correlation; bilateral suggests systemic cause",
+      "x-notes": "Bilateral: hyperparathyroidism, renal failure, tumoral calcinosis",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Anatomical compartment containing the calcification",
+      "enum": [
+        "Chest wall — skin, subcutaneous",
+        "Chest wall — muscular",
+        "Breast",
+        "Axilla",
+        "Mediastinum",
+        "Diaphragm",
+        "Pleura"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Location determines likely aetiology and guides further workup (mammography, CT)",
+      "x-notes": "Pleural: asbestos; breast: milk of calcium, fat necrosis, DCIS; subcutaneous: parasitic, scleroderma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "morphology": {
+      "type": "string",
+      "title": "Morphology",
+      "description": "Descriptive pattern of calcific density — clinically determines aetiology",
+      "enum": [
+        "Amorphous",
+        "dystrophicEggshellCurvilinearNodularPopcornPunctateVascular (tubular",
+        "tramline)Phlebolith"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Morphology is the primary discriminator: vascular vs neoplastic vs metabolic vs parasitic",
+      "x-notes": "Vascular: atherosclerosis, Mönckeberg; popcorn: chondroid (hamartoma); eggshell: histoplasmosis, sarcoid",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "distribution": {
+      "type": "string",
+      "title": "Distribution",
+      "description": "Extent and pattern across the region",
+      "enum": [
+        "Solitary",
+        "Multiple (clustered)",
+        "Multiple(scattered)",
+        "Diffuse"
+      ],
+      "default": "Solitary",
+      "x-clinicalSignificance": "Diffuse bilateral distribution favours systemic metabolic or connective tissue disease",
+      "x-notes": "Scattered subcutaneous: CREST/scleroderma; diffuse muscular: dermatomyositis, myositis ossificans",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeLargestDimension": {
+      "type": "string",
+      "title": "Size (largest dimension)",
+      "description": "Maximum diameter of dominant calcific focus",
+      "enum": [
+        "Free numeric entry"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Large size may favour mass-like lesion vs incidental deposit",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeUnit": {
+      "type": "string",
+      "title": "Size unit",
+      "description": "Unit for size measurement",
+      "enum": [
+        "mm",
+        "cm"
+      ],
+      "default": "mm",
+      "x-clinicalSignificance": "—",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If size entered"
+    },
+    "associatedSoftTissueMass": {
+      "type": "string",
+      "title": "Associated soft tissue mass",
+      "description": "Visible soft tissue density surrounding or containing the calcification",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Mass + calcification raises concern for neoplasm (chondrosarcoma, synovial sarcoma); warrants CT/MRI",
+      "x-notes": "Breast mass + calcification: mammography ± biopsy; pleural mass: mesothelioma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "clinicalRecommendation": {
+      "type": "array",
+      "title": "Clinical recommendation",
+      "description": "Suggested next imaging or clinical step based on findings",
+      "items": {
+        "type": "string",
+        "enum": [
+          "No further imaging required",
+          "Correlate clinically",
+          "CT chest recommended",
+          "Mammography recommended",
+          "Metabolic workup advised"
+        ]
+      },
+      "default": [
+        "Correlate clinically"
+      ],
+      "x-clinicalSignificance": "Drives actionability of the report",
+      "x-notes": "Always consider prior films for stability; stable lesion over 2y often requires no further action",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

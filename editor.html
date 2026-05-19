@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CXR Schema Editor</title>
+  <style>
+    /* CSS Variables & Basics */
+    :root {
+      --bg: #0f1117; 
+      --bg-panel: #1a1d27; 
+      --bg-hover: #2d3748;
+      --text: #e2e8f0; 
+      --text-muted: #64748b;
+      --accent: #6c63ff; 
+      --accent-hover: #5a52d5;
+      --danger: #ef4444; 
+      --danger-hover: #dc2626;
+      --border: #334155;
+    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+    
+    /* Layout */
+    #welcome-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); z-index: 100; }
+    #app-container { display: none; flex: 1; display: flex; overflow: hidden; }
+    
+    /* Sidebar */
+    #sidebar { width: 260px; flex-shrink: 0; background: var(--bg-panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .sidebar-header h2 { font-size: 14px; text-transform: uppercase; color: var(--text-muted); margin: 0; letter-spacing: 1px; }
+    .sidebar-list { padding: 10px; flex: 1; overflow-y: auto; }
+    .sidebar-item { padding: 10px 12px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-bottom: 4px; transition: background 0.2s; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar-item:hover { background: var(--bg-hover); }
+    .sidebar-item.active { background: var(--accent); color: white; }
+    
+    .unsaved-dot { display: none; width: 6px; height: 6px; background: #fbbf24; border-radius: 50%; margin-left: 8px; }
+    .sidebar-item.unsaved .unsaved-dot { display: inline-block; }
+    
+    /* Main Content */
+    #main-content { flex: 1; padding: 30px; overflow-y: auto; }
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 20px; }
+    .panel-header h3 { margin: 0; font-size: 18px; }
+    
+    /* Forms & Buttons */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group input[type="text"], .form-group select { width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 4px; font-size: 14px; }
+    .form-group input[type="text"]:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .form-group input[readonly] { opacity: 0.7; cursor: not-allowed; }
+    
+    .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; }
+    
+    .btn { background: var(--bg-hover); color: white; border: 1px solid var(--border); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+    .btn:hover { background: var(--border); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: white; }
+    .btn-small { padding: 6px 10px; font-size: 12px; }
+    
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    
+    /* Table */
+    .fields-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .fields-table th, .fields-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .fields-table th { color: var(--text-muted); font-weight: normal; }
+    
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; align-items: center; justify-content: center; }
+    .modal { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 24px; width: 500px; max-width: 90%; }
+    .modal h3 { margin-top: 0; margin-bottom: 20px; }
+    .modal .actions { justify-content: flex-end; }
+
+    /* Toasts */
+    #toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+    .toast { background: var(--bg-panel); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 14px; transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 8px; }
+    .toast.show { transform: translateX(0); }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.error { border-left: 4px solid var(--danger); }
+  </style>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- Welcome Screen -->
+  <div id="welcome-screen">
+    <h1 style="margin-bottom:10px">CXR Schema Editor</h1>
+    <p style="color:var(--text-muted);margin-bottom:30px">Select your CXR Reporting Project folder to begin.</p>
+    <button class="btn btn-primary" id="btn-open-folder" style="padding:12px 24px;font-size:16px">Open Project Folder</button>
+  </div>
+
+  <!-- App Container -->
+  <div id="app-container">
+    
+    <!-- Sidebar -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h2>Sections</h2>
+        <button class="btn btn-small" id="btn-add-section-modal">+ Add</button>
+      </div>
+      <div class="sidebar-list" id="sidebar-sections" style="flex:unset; max-height: 40%;"></div>
+      
+      <div class="sidebar-header" style="border-top: 1px solid var(--border);">
+        <h2>Modules</h2>
+        <button class="btn btn-small" id="btn-add-module-modal">+ Add</button>
+      </div>
+      <div class="sidebar-list" id="sidebar-modules"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div id="main-content">
+      
+      <!-- Metadata Editor Panel -->
+      <div id="metadata-editor" class="panel" style="display: none;">
+        <div class="panel-header">
+          <h3 id="meta-editor-title">Metadata</h3>
+          <div>
+            <button class="btn btn-primary" id="btn-save-meta" title="Save changes (Ctrl+S)">Save Changes</button>
+            <button class="btn btn-danger" id="btn-delete-meta">Delete</button>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>ID</label>
+          <input type="text" id="edit-meta-id" readonly>
+        </div>
+        <div class="form-group">
+          <label>Label / Title</label>
+          <input type="text" id="edit-meta-label">
+        </div>
+        <!-- Section specific -->
+        <div class="checkbox-group" id="group-meta-enabled">
+          <input type="checkbox" id="edit-meta-enabled">
+          <label for="edit-meta-enabled" style="margin:0;font-size:14px;color:var(--text)">Enabled in Template</label>
+        </div>
+        <!-- Module specific -->
+        <div class="form-group" id="group-meta-parent" style="display:none;">
+          <label>Parent Section (Section ID this module attaches to)</label>
+          <select id="edit-meta-parent"></select>
+        </div>
+        <div class="form-group" id="group-meta-template" style="display:none;">
+          <label>Report Template (Natural Language)</label>
+          <textarea id="edit-meta-template" placeholder="e.g. There is (@@side side) (@@zone zone) consolidation." style="width:100%; min-height:80px; background:var(--bg-input); border:1px solid var(--border); color:var(--text); border-radius:var(--radius); padding:10px; font-family:inherit; font-size:13px; outline:none; line-height:1.5;"></textarea>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:6px; line-height:1.4;">
+            <strong>Syntax:</strong><br>
+            • <code>@@fieldId</code> — Inserts the value (e.g. <code>@@side</code>)<br>
+            • <code>(text @@fieldId)</code> — This whole group only shows if the field has a value.<br>
+            • <em>Example:</em> <code>There is (@@side side) (@@zone zone) consolidation.</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fields Panel -->
+      <div id="fields-panel" class="panel" style="display: none;">
+        <div class="panel-header" style="margin-bottom: 0;">
+          <h3>Fields</h3>
+          <button class="btn btn-small btn-primary" id="btn-add-field-modal">+ Add Field</button>
+        </div>
+        <table class="fields-table" id="fields-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Title</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+      <div id="empty-state" style="text-align:center; color:var(--text-muted); margin-top:100px;">
+        Select a section or module from the sidebar to edit.
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Section/Module Modal -->
+  <div class="modal-overlay" id="modal-add-item">
+    <div class="modal">
+      <h3 id="modal-add-title">Add New</h3>
+      <div class="form-group">
+        <label>ID (e.g., pleura, pneumothorax)</label>
+        <input type="text" id="input-new-item-id" placeholder="lowercase, no spaces">
+      </div>
+      <div class="form-group">
+        <label>Label / Title</label>
+        <input type="text" id="input-new-item-label">
+      </div>
+      <div class="form-group" id="group-new-item-parent" style="display:none;">
+        <label>Parent Section</label>
+        <select id="input-new-item-parent"></select>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-cancel-add-item">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-add-item">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field Modal -->
+  <div class="modal-overlay" id="modal-field">
+    <div class="modal">
+      <h3 id="modal-field-title">Add Field</h3>
+      <div class="form-group">
+        <label>Key (JSON property name)</label>
+        <input type="text" id="input-field-key" placeholder="e.g. lungVolumes">
+      </div>
+      <div class="form-group">
+        <label>Title (UI Label)</label>
+        <input type="text" id="input-field-title" placeholder="e.g. Lung Volumes">
+      </div>
+      <div class="form-group">
+        <label>Description (Tooltip)</label>
+        <input type="text" id="input-field-desc">
+      </div>
+      <div class="form-group">
+        <label>Clinical Significance (x-clinicalSignificance)</label>
+        <textarea id="input-field-significance" rows="2" style="width:100%; background:var(--bg-input); border:1px solid var(--border); color:var(--text); border-radius:var(--radius); padding:8px; font-family:inherit; font-size:13px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Radiology Notes / Differentials (x-notes)</label>
+        <textarea id="input-field-notes" rows="2" style="width:100%; background:var(--bg-input); border:1px solid var(--border); color:var(--text); border-radius:var(--radius); padding:8px; font-family:inherit; font-size:13px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="input-field-type">
+          <option value="string">Text</option>
+          <option value="number">Number</option>
+          <option value="boolean">Boolean</option>
+          <option value="single-select">Single Select</option>
+          <option value="multi-select">Multi Select</option>
+        </select>
+      </div>
+      <div class="form-group" id="group-field-enums">
+        <label>Enums (comma separated values)</label>
+        <input type="text" id="input-field-enums" placeholder="e.g. Normal, Reduced, Increased">
+      </div>
+      <div class="form-group">
+        <label>Default Value</label>
+        <input type="text" id="input-field-default">
+        <select id="input-field-default-boolean" style="display:none;">
+          <option value="">Blank (Unanswered)</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="input-field-required">
+        <label for="input-field-required" style="margin:0;font-size:14px;color:var(--text)">Required Field</label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-cancel-field">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-field">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Global State ──────────────────────────────────────────────────
+    const state = {
+      dirHandle: null,
+      template: null,
+      sections: {},
+      modulesIndex: [],
+      modules: {},
+      activeType: null, // 'section' or 'module'
+      activeId: null,
+      addingType: null,
+      editingFieldKey: null,
+      unsavedItems: new Set() // stores IDs of unsaved items
+    };
+
+    // ── DOM Elements ──────────────────────────────────────────────────
+    const UI = {
+      welcomeScreen: document.getElementById('welcome-screen'),
+      appContainer: document.getElementById('app-container'),
+      btnOpenFolder: document.getElementById('btn-open-folder'),
+      sidebarSections: document.getElementById('sidebar-sections'),
+      sidebarModules: document.getElementById('sidebar-modules'),
+      emptyState: document.getElementById('empty-state'),
+      toastContainer: document.getElementById('toast-container'),
+      
+      // Meta Editor
+      metadataEditor: document.getElementById('metadata-editor'),
+      metaEditorTitle: document.getElementById('meta-editor-title'),
+      editMetaId: document.getElementById('edit-meta-id'),
+      editMetaLabel: document.getElementById('edit-meta-label'),
+      editMetaEnabled: document.getElementById('edit-meta-enabled'),
+       editMetaParent: document.getElementById('edit-meta-parent'),
+       editMetaTemplate: document.getElementById('edit-meta-template'),
+       groupMetaEnabled: document.getElementById('group-meta-enabled'),
+       groupMetaParent: document.getElementById('group-meta-parent'),
+       groupMetaTemplate: document.getElementById('group-meta-template'),
+       btnSaveMeta: document.getElementById('btn-save-meta'),
+       btnDeleteMeta: document.getElementById('btn-delete-meta'),
+
+      // Fields Panel
+      fieldsPanel: document.getElementById('fields-panel'),
+      fieldsTableBody: document.querySelector('#fields-table tbody'),
+      
+      // Add Item Modal
+      modalAddItem: document.getElementById('modal-add-item'),
+      modalAddTitle: document.getElementById('modal-add-title'),
+      btnAddSectionModal: document.getElementById('btn-add-section-modal'),
+      btnAddModuleModal: document.getElementById('btn-add-module-modal'),
+      btnCancelAddItem: document.getElementById('btn-cancel-add-item'),
+      btnConfirmAddItem: document.getElementById('btn-confirm-add-item'),
+      inputNewItemId: document.getElementById('input-new-item-id'),
+      inputNewItemLabel: document.getElementById('input-new-item-label'),
+      inputNewItemParent: document.getElementById('input-new-item-parent'),
+      groupNewItemParent: document.getElementById('group-new-item-parent'),
+
+      // Field Modal
+      modalField: document.getElementById('modal-field'),
+      modalFieldTitle: document.getElementById('modal-field-title'),
+      btnAddFieldModal: document.getElementById('btn-add-field-modal'),
+      btnCancelField: document.getElementById('btn-cancel-field'),
+      btnConfirmField: document.getElementById('btn-confirm-field'),
+      inputFieldKey: document.getElementById('input-field-key'),
+      inputFieldTitle: document.getElementById('input-field-title'),
+      inputFieldDesc: document.getElementById('input-field-desc'),
+      inputFieldSignificance: document.getElementById('input-field-significance'),
+      inputFieldNotes: document.getElementById('input-field-notes'),
+      inputFieldType: document.getElementById('input-field-type'),
+      inputFieldEnums: document.getElementById('input-field-enums'),
+      inputFieldDefault: document.getElementById('input-field-default'),
+      inputFieldDefaultBoolean: document.getElementById('input-field-default-boolean'),
+      inputFieldRequired: document.getElementById('input-field-required'),
+      groupFieldEnums: document.getElementById('group-field-enums')
+    };
+
+    // ── Toast Notifications ───────────────────────────────────────────
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          ${type === 'success' 
+            ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' 
+            : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}
+        </svg>
+        <span>${message}</span>
+      `;
+      UI.toastContainer.appendChild(toast);
+      
+      requestAnimationFrame(() => {
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      });
+    }
+
+    // ── File System Utilities ─────────────────────────────────────────
+    // Navigate all segments as directories and return a DirectoryHandle
+    async function getDirHandle(dirHandle, pathArray) {
+      let currentHandle = dirHandle;
+      for (const name of pathArray) {
+        try {
+          currentHandle = await currentHandle.getDirectoryHandle(name);
+        } catch (e) { return null; }
+      }
+      return currentHandle;
+    }
+
+    // Navigate to parent dirs then return a FileHandle for the last segment
+    async function getFileHandle(dirHandle, pathArray) {
+      let currentHandle = dirHandle;
+      for (let i = 0; i < pathArray.length; i++) {
+        const name = pathArray[i];
+        const isFile = i === pathArray.length - 1;
+        try {
+          if (isFile) return await currentHandle.getFileHandle(name);
+          currentHandle = await currentHandle.getDirectoryHandle(name);
+        } catch (e) { return null; }
+      }
+      return null;
+    }
+
+    async function readJsonFile(dirHandle, pathArray) {
+      const fileHandle = await getFileHandle(dirHandle, pathArray);
+      if (!fileHandle) return null;
+      const file = await fileHandle.getFile();
+      try { return JSON.parse(await file.text()); } catch(e) { return null; }
+    }
+
+    async function writeJsonFile(dirHandle, pathArray, data) {
+      let currentHandle = dirHandle;
+      for (let i = 0; i < pathArray.length - 1; i++) {
+        currentHandle = await currentHandle.getDirectoryHandle(pathArray[i], { create: true });
+      }
+      const fileName = pathArray[pathArray.length - 1];
+      const fileHandle = await currentHandle.getFileHandle(fileName, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+    }
+
+    async function deleteFile(dirHandle, pathArray) {
+      try {
+        let currentHandle = dirHandle;
+        for (let i = 0; i < pathArray.length - 1; i++) {
+          currentHandle = await currentHandle.getDirectoryHandle(pathArray[i]);
+        }
+        const fileName = pathArray[pathArray.length - 1];
+        await currentHandle.removeEntry(fileName);
+      } catch (e) { console.warn("Could not delete file", pathArray, e); }
+    }
+
+    // ── Load & Render ─────────────────────────────────────────────────
+    async function loadProject(dirHandle) {
+      try {
+        state.template = await readJsonFile(dirHandle, ['schemas', 'template.json']);
+        if (!state.template) throw new Error("Could not load schemas/template.json");
+
+        const sectionsDirHandle = await getDirHandle(dirHandle, ['schemas', 'sections']);
+        if (sectionsDirHandle) {
+          state.sections = {};
+          for await (const entry of sectionsDirHandle.values()) {
+            if (entry.kind === 'file' && entry.name.endsWith('.json')) {
+              const file = await entry.getFile();
+              state.sections[entry.name.replace('.json', '')] = JSON.parse(await file.text());
+            }
+          }
+        }
+
+        state.modulesIndex = await readJsonFile(dirHandle, ['modules', 'index.json']) || [];
+        const modulesDirHandle = await getDirHandle(dirHandle, ['modules']);
+        if (modulesDirHandle) {
+          state.modules = {};
+          for (const moduleId of state.modulesIndex) {
+            const fileHandle = await getFileHandle(modulesDirHandle, [`${moduleId}.json`]);
+            if (fileHandle) {
+              const file = await fileHandle.getFile();
+              state.modules[moduleId] = JSON.parse(await file.text());
+            }
+          }
+        }
+
+        renderSidebar();
+        UI.welcomeScreen.style.display = 'none';
+        UI.appContainer.style.display = 'flex';
+        showToast(`Project loaded successfully`);
+      } catch (err) {
+        showToast("Failed to load project: " + err.message, 'error');
+      }
+    }
+
+    function renderSidebar() {
+      UI.sidebarSections.innerHTML = '';
+      if (state.template && state.template.sections) {
+        state.template.sections.forEach((sec, index) => {
+          const div = document.createElement('div');
+          const isUnsaved = state.unsavedItems.has(sec.id);
+          div.className = `sidebar-item ${(state.activeType === 'section' && state.activeId === sec.id) ? 'active' : ''} ${isUnsaved ? 'unsaved' : ''}`;
+          div.innerHTML = `<span style="pointer-events: none;">${sec.label || sec.id} <div class="unsaved-dot"></div></span>`;
+          
+          div.draggable = true;
+          div.dataset.index = index;
+          
+          div.ondragstart = (e) => {
+            e.dataTransfer.setData('text/plain', index);
+            div.style.opacity = '0.5';
+          };
+          div.ondragend = () => { div.style.opacity = '1'; };
+          div.ondragover = (e) => {
+            e.preventDefault();
+            div.style.borderTop = '2px solid var(--accent)';
+          };
+          div.ondragleave = () => { div.style.borderTop = ''; };
+          div.ondrop = async (e) => {
+            e.preventDefault();
+            div.style.borderTop = '';
+            const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
+            const toIndex = index;
+            if (fromIndex !== toIndex) {
+              const item = state.template.sections.splice(fromIndex, 1)[0];
+              // Adjust toIndex if fromIndex is less than toIndex
+              state.template.sections.splice(toIndex, 0, item);
+              try {
+                if (state.dirHandle) {
+                  await writeJsonFile(state.dirHandle, ['schemas', 'template.json'], state.template);
+                }
+                renderSidebar();
+                showToast("Template order saved.", 'success');
+              } catch (err) {
+                showToast("Failed to save order: " + err.message, 'error');
+              }
+            }
+          };
+
+          div.onclick = () => selectItem('section', sec.id);
+          UI.sidebarSections.appendChild(div);
+        });
+      }
+
+      UI.sidebarModules.innerHTML = '';
+      state.modulesIndex.forEach(modId => {
+        const schema = state.modules[modId];
+        const isUnsaved = state.unsavedItems.has(modId);
+        const div = document.createElement('div');
+        div.className = `sidebar-item ${(state.activeType === 'module' && state.activeId === modId) ? 'active' : ''} ${isUnsaved ? 'unsaved' : ''}`;
+        div.innerHTML = `<span>${schema?.title || modId} <div class="unsaved-dot"></div></span>`;
+        div.onclick = () => selectItem('module', modId);
+        UI.sidebarModules.appendChild(div);
+      });
+    }
+
+    function renderFields() {
+      if (!state.activeId) return;
+      const schema = state.activeType === 'section' ? state.sections[state.activeId] : state.modules[state.activeId];
+      if (!schema) return;
+
+      UI.fieldsTableBody.innerHTML = '';
+      const props = schema.properties || {};
+      const required = schema.required || [];
+      const keys = Object.keys(props);
+
+      if (keys.length === 0) {
+        UI.fieldsTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:30px;">No fields yet — click "+ Add Field" to begin.</td></tr>`;
+        return;
+      }
+
+      for (const [key, field] of Object.entries(props)) {
+        const tr = document.createElement('tr');
+        const isReq = required.includes(key);
+        tr.innerHTML = `
+          <td style="font-family: monospace; color: var(--accent);">${key}</td>
+          <td>${field.title || ''}</td>
+          <td>${field.type || 'string'}</td>
+          <td>${isReq ? 'Yes' : 'No'}</td>
+          <td>
+            <button class="btn btn-small" onclick="editField('${key}')">Edit</button>
+            <button class="btn btn-small btn-danger" onclick="deleteField('${key}')">Delete</button>
+          </td>
+        `;
+        UI.fieldsTableBody.appendChild(tr);
+      }
+    }
+
+    // ── Item Selection & Unsaved State Logic ──────────────────────────
+    function markUnsaved() {
+      if (!state.activeId) return;
+      state.unsavedItems.add(state.activeId);
+      renderSidebar();
+    }
+
+    function clearUnsaved() {
+      if (!state.activeId) return;
+      state.unsavedItems.delete(state.activeId);
+      renderSidebar();
+    }
+
+    [UI.editMetaLabel, UI.editMetaEnabled, UI.editMetaParent, UI.editMetaTemplate].forEach(el => {
+      el.addEventListener('input', markUnsaved);
+      el.addEventListener('change', markUnsaved);
+    });
+
+    function populateSectionOptions(selectEl) {
+      selectEl.innerHTML = '<option value="">-- Select Parent Section --</option>';
+      if (state.template && state.template.sections) {
+        state.template.sections.forEach(sec => {
+          const opt = document.createElement('option');
+          opt.value = sec.id;
+          opt.textContent = `${sec.label || sec.id} (${sec.id})`;
+          selectEl.appendChild(opt);
+        });
+      }
+    }
+
+    function selectItem(type, id) {
+      state.activeType = type;
+      state.activeId = id;
+      renderSidebar();
+      
+      UI.emptyState.style.display = 'none';
+      UI.metadataEditor.style.display = 'block';
+      UI.fieldsPanel.style.display = 'block';
+      
+      if (type === 'section') {
+        const secMeta = state.template.sections.find(s => s.id === id);
+        const schema = state.sections[id];
+        
+        UI.editMetaId.value = secMeta.id;
+        UI.editMetaLabel.value = secMeta.label || schema?.title || '';
+        UI.editMetaEnabled.checked = secMeta.enabled !== false;
+        
+        UI.groupMetaEnabled.style.display = 'flex';
+        UI.groupMetaParent.style.display = 'none';
+      } else {
+        const schema = state.modules[id];
+        
+        UI.editMetaId.value = id;
+        UI.editMetaLabel.value = schema?.title || id;
+        
+        populateSectionOptions(UI.editMetaParent);
+        UI.editMetaParent.value = schema?.parentSection || '';
+        
+        UI.groupMetaEnabled.style.display = 'none';
+        UI.groupMetaParent.style.display = 'block';
+        UI.groupMetaTemplate.style.display = 'block';
+        UI.editMetaTemplate.value = schema?.reportTemplate || '';
+      }
+
+      renderFields();
+    }
+
+    async function saveActiveItem() {
+      if (!state.activeId) return;
+      
+      const newLabel = UI.editMetaLabel.value.trim();
+      
+      try {
+        if (state.activeType === 'section') {
+          const secMeta = state.template.sections.find(s => s.id === state.activeId);
+          if (secMeta) {
+            secMeta.label = newLabel;
+            secMeta.enabled = UI.editMetaEnabled.checked;
+          }
+          
+          if (state.sections[state.activeId]) {
+            state.sections[state.activeId].title = newLabel;
+          }
+          
+          await writeJsonFile(state.dirHandle, ['schemas', 'template.json'], state.template);
+          if (state.sections[state.activeId]) {
+            await writeJsonFile(state.dirHandle, ['schemas', 'sections', `${state.activeId}.json`], state.sections[state.activeId]);
+          }
+        } else {
+          const schema = state.modules[state.activeId];
+          if (schema) {
+            schema.title = newLabel;
+            schema.parentSection = UI.editMetaParent.value.trim();
+            schema.reportTemplate = UI.editMetaTemplate.value.trim();
+            await writeJsonFile(state.dirHandle, ['modules', `${state.activeId}.json`], schema);
+          }
+        }
+        clearUnsaved();
+        renderSidebar(); // Refresh sidebar to show new label
+        showToast(`${state.activeId} saved successfully.`);
+      } catch (e) { 
+        showToast("Failed to save: " + e.message, 'error'); 
+      }
+    }
+
+    UI.btnSaveMeta.addEventListener('click', saveActiveItem);
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        saveActiveItem();
+      }
+    });
+
+    UI.btnDeleteMeta.addEventListener('click', async () => {
+      if (!state.activeId) return;
+      if (!confirm(`Are you absolutely sure you want to delete ${state.activeType} "${state.activeId}"? This will permanently delete the JSON file.`)) return;
+      
+      try {
+        if (state.activeType === 'section') {
+          state.template.sections = state.template.sections.filter(s => s.id !== state.activeId);
+          delete state.sections[state.activeId];
+          await writeJsonFile(state.dirHandle, ['schemas', 'template.json'], state.template);
+          await deleteFile(state.dirHandle, ['schemas', 'sections', `${state.activeId}.json`]);
+        } else {
+          state.modulesIndex = state.modulesIndex.filter(id => id !== state.activeId);
+          delete state.modules[state.activeId];
+          await writeJsonFile(state.dirHandle, ['modules', 'index.json'], state.modulesIndex);
+          await deleteFile(state.dirHandle, ['modules', `${state.activeId}.json`]);
+        }
+        
+        clearUnsaved();
+        state.activeId = null;
+        state.activeType = null;
+        UI.metadataEditor.style.display = 'none';
+        UI.fieldsPanel.style.display = 'none';
+        UI.emptyState.style.display = 'block';
+        renderSidebar();
+        showToast("Item deleted.");
+      } catch (e) { showToast("Failed to delete: " + e.message, 'error'); }
+    });
+
+    // ── Add Item (Section/Module) Modal ───────────────────────────────
+    UI.btnAddSectionModal.addEventListener('click', () => openAddItemModal('section'));
+    UI.btnAddModuleModal.addEventListener('click', () => openAddItemModal('module'));
+    
+    function openAddItemModal(type) {
+      state.addingType = type;
+      UI.inputNewItemId.value = '';
+      UI.inputNewItemLabel.value = '';
+      UI.inputNewItemParent.value = '';
+      
+      if (type === 'section') {
+        UI.modalAddTitle.textContent = 'Add New Section';
+        UI.groupNewItemParent.style.display = 'none';
+      } else {
+        UI.modalAddTitle.textContent = 'Add New Module';
+        populateSectionOptions(UI.inputNewItemParent);
+        UI.groupNewItemParent.style.display = 'block';
+      }
+      
+      UI.modalAddItem.style.display = 'flex';
+      UI.inputNewItemId.focus();
+    }
+
+    UI.btnCancelAddItem.addEventListener('click', () => UI.modalAddItem.style.display = 'none');
+    
+    UI.btnConfirmAddItem.addEventListener('click', async () => {
+      const id = UI.inputNewItemId.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const label = UI.inputNewItemLabel.value.trim();
+      const parentSec = UI.inputNewItemParent.value.trim();
+      
+      if (!id) return alert("Invalid ID");
+      
+      try {
+        if (state.addingType === 'section') {
+          if (state.template.sections.some(s => s.id === id)) return alert("ID already exists");
+          const newSecMeta = { id, file: `schemas/sections/${id}.json`, label: label || id, enabled: true };
+          const newSchema = { $schema: "https://json-schema.org/draft/2020-12/schema", title: label || id, type: "object", properties: {}, required: [] };
+          
+          state.template.sections.push(newSecMeta);
+          state.sections[id] = newSchema;
+          
+          await writeJsonFile(state.dirHandle, ['schemas', 'template.json'], state.template);
+          await writeJsonFile(state.dirHandle, ['schemas', 'sections', `${id}.json`], newSchema);
+          
+        } else {
+          if (state.modulesIndex.includes(id)) return alert("Module ID already exists");
+          if (!parentSec) return alert("Modules require a parent section ID to attach to.");
+          
+          const newSchema = {
+            $schema: "https://json-schema.org/draft/2020-12/schema",
+            id: id,
+            title: label || id,
+            parentSection: parentSec,
+            type: "object",
+            properties: {},
+            required: [],
+            reportTemplate: ""
+          };
+          
+          state.modulesIndex.push(id);
+          state.modules[id] = newSchema;
+          
+          await writeJsonFile(state.dirHandle, ['modules', 'index.json'], state.modulesIndex);
+          await writeJsonFile(state.dirHandle, ['modules', `${id}.json`], newSchema);
+        }
+        
+        UI.modalAddItem.style.display = 'none';
+        renderSidebar();
+        selectItem(state.addingType, id);
+        showToast(`Created ${id}`);
+      } catch (e) { showToast("Failed to create: " + e.message, 'error'); }
+    });
+
+    // ── Field Logic ───────────────────────────────────────────────────
+    UI.inputFieldType.addEventListener('change', () => {
+      const t = UI.inputFieldType.value;
+      UI.groupFieldEnums.style.display = (t === 'single-select' || t === 'multi-select') ? 'block' : 'none';
+      
+      if (t === 'boolean') {
+        UI.inputFieldDefault.style.display = 'none';
+        UI.inputFieldDefaultBoolean.style.display = 'block';
+      } else {
+        UI.inputFieldDefault.style.display = 'block';
+        UI.inputFieldDefaultBoolean.style.display = 'none';
+      }
+    });
+
+    UI.btnAddFieldModal.addEventListener('click', () => {
+      state.editingFieldKey = null;
+      UI.modalFieldTitle.textContent = 'Add Field';
+      UI.inputFieldKey.value = '';
+      UI.inputFieldKey.disabled = false;
+      UI.inputFieldTitle.value = '';
+      UI.inputFieldDesc.value = '';
+      UI.inputFieldSignificance.value = '';
+      UI.inputFieldNotes.value = '';
+      UI.inputFieldType.value = 'string';
+      UI.inputFieldEnums.value = '';
+      UI.inputFieldDefault.value = '';
+      UI.inputFieldDefaultBoolean.value = '';
+      UI.inputFieldDefault.style.display = 'block';
+      UI.inputFieldDefaultBoolean.style.display = 'none';
+      UI.inputFieldRequired.checked = false;
+      UI.groupFieldEnums.style.display = 'block';
+      UI.modalField.style.display = 'flex';
+      UI.inputFieldKey.focus();
+    });
+
+    window.editField = function(key) {
+      if (!state.activeId) return;
+      const schema = state.activeType === 'section' ? state.sections[state.activeId] : state.modules[state.activeId];
+      const field = schema.properties[key];
+      if (!field) return;
+
+      state.editingFieldKey = key;
+      UI.modalFieldTitle.textContent = 'Edit Field';
+      UI.inputFieldKey.value = key;
+      UI.inputFieldKey.disabled = true;
+      UI.inputFieldTitle.value = field.title || '';
+      UI.inputFieldDesc.value = field.description || '';
+      UI.inputFieldSignificance.value = field['x-clinicalSignificance'] || '';
+      UI.inputFieldNotes.value = field['x-notes'] || '';
+      let uiType = field.type || 'string';
+      if (field.type === 'string' && field.enum) uiType = 'single-select';
+      if (field.type === 'array' && field.items && field.items.enum) uiType = 'multi-select';
+
+      UI.inputFieldType.value = uiType;
+      
+      let enums = '';
+      if (uiType === 'single-select') enums = field.enum.join(', ');
+      else if (uiType === 'multi-select') enums = field.items.enum.join(', ');
+      
+      UI.inputFieldEnums.value = enums;
+      
+      if (uiType === 'boolean') {
+        UI.inputFieldDefault.style.display = 'none';
+        UI.inputFieldDefaultBoolean.style.display = 'block';
+        if (field.default === true) UI.inputFieldDefaultBoolean.value = 'true';
+        else if (field.default === false) UI.inputFieldDefaultBoolean.value = 'false';
+        else UI.inputFieldDefaultBoolean.value = '';
+      } else {
+        UI.inputFieldDefault.style.display = 'block';
+        UI.inputFieldDefaultBoolean.style.display = 'none';
+        UI.inputFieldDefault.value = field.default !== undefined ? (Array.isArray(field.default) ? field.default.join(', ') : field.default) : '';
+      }
+      
+      UI.inputFieldRequired.checked = (schema.required || []).includes(key);
+      UI.groupFieldEnums.style.display = (uiType === 'single-select' || uiType === 'multi-select') ? 'block' : 'none';
+      
+      UI.modalField.style.display = 'flex';
+    };
+
+    window.deleteField = function(key) {
+      if (!state.activeId) return;
+      if (!confirm(`Are you sure you want to delete field "${key}"?`)) return;
+
+      const schema = state.activeType === 'section' ? state.sections[state.activeId] : state.modules[state.activeId];
+      delete schema.properties[key];
+      if (schema.required) {
+        schema.required = schema.required.filter(k => k !== key);
+      }
+
+      markUnsaved();
+      renderFields();
+    };
+
+    UI.btnCancelField.addEventListener('click', () => UI.modalField.style.display = 'none');
+
+    UI.btnConfirmField.addEventListener('click', () => {
+      if (!state.activeId) return;
+      
+      const key = UI.inputFieldKey.value.trim();
+      if (!key) return alert("Key is required");
+
+      const schema = state.activeType === 'section' ? state.sections[state.activeId] : state.modules[state.activeId];
+      if (!schema.properties) schema.properties = {};
+      if (!schema.required) schema.required = [];
+
+      if (state.editingFieldKey === null && schema.properties[key]) {
+        return alert("Key already exists in this schema");
+      }
+
+      const uiType = UI.inputFieldType.value;
+      const fieldData = {
+        title: UI.inputFieldTitle.value.trim(),
+      };
+      
+      const desc = UI.inputFieldDesc.value.trim();
+      if (desc) fieldData.description = desc;
+      
+      const sig = UI.inputFieldSignificance.value.trim();
+      if (sig) fieldData['x-clinicalSignificance'] = sig;
+      
+      const notes = UI.inputFieldNotes.value.trim();
+      if (notes) fieldData['x-notes'] = notes;
+
+      if (uiType === 'single-select') {
+        fieldData.type = 'string';
+        const enums = UI.inputFieldEnums.value.split(',').map(s => s.trim()).filter(s => s);
+        if (enums.length > 0) fieldData.enum = enums;
+      } else if (uiType === 'multi-select') {
+        fieldData.type = 'array';
+        const enums = UI.inputFieldEnums.value.split(',').map(s => s.trim()).filter(s => s);
+        fieldData.items = { type: 'string', enum: enums };
+      } else {
+        fieldData.type = uiType;
+      }
+
+      if (uiType === 'boolean') {
+        const bVal = UI.inputFieldDefaultBoolean.value;
+        if (bVal === 'true') fieldData.default = true;
+        else if (bVal === 'false') fieldData.default = false;
+        // if '' it stays undefined
+      } else {
+        const def = UI.inputFieldDefault.value.trim();
+        if (def) {
+          if (uiType === 'number') fieldData.default = Number(def);
+          else if (uiType === 'multi-select') fieldData.default = def.split(',').map(s => s.trim()).filter(s => s);
+          else fieldData.default = def;
+        }
+      }
+
+      schema.properties[key] = fieldData;
+
+      const isReq = UI.inputFieldRequired.checked;
+      const reqSet = new Set(schema.required);
+      if (isReq) reqSet.add(key);
+      else reqSet.delete(key);
+      schema.required = Array.from(reqSet);
+
+      markUnsaved();
+      renderFields();
+      UI.modalField.style.display = 'none';
+    });
+
+    // Welcome Screen Init
+    UI.btnOpenFolder.addEventListener('click', async () => {
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        state.dirHandle = dirHandle;
+        await loadProject(dirHandle);
+      } catch (err) {
+        if (err.name !== 'AbortError') alert("Error opening directory: " + err.message);
+      }
+    });
+
+  </script>
+</body>
+</html>

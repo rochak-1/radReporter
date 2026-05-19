@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "oesophagus",
+  "title": "Oesophagus",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "oesophagealAbnormality": {
+      "type": "string",
+      "title": "Oesophageal Abnormality",
+      "description": "Presence of any identifiable oesophageal abnormality on CXR",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Oesophageal pathology is poorly visualised on CXR but may manifest as mediastinal widening, retrocardiac opacity, air-fluid level, or pneumomediastinum; clinical context guides the need for further investigation",
+      "x-notes": "Oesophageal lesions are best characterised by CT, barium swallow, or endoscopy; CXR findings are indirect; hiatus hernia is the most common oesophageal abnormality visible on CXR",
+      "x-tier": "Module"
+    }
+  },
+  "required": [
+    "oesophagealAbnormality"
+  ]
+}

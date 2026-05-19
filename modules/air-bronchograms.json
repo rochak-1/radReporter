@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "air-bronchograms",
+  "title": "Air Bronchograms",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "airBronchograms": {
+      "type": "string",
+      "title": "Air Bronchograms",
+      "description": "Presence of air-filled bronchi visible within an area of opacification",
+      "enum": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Air bronchograms within an opacity imply patent central airways with peripheral airspace disease; helps distinguish consolidation from collapse",
+      "x-notes": "Present in consolidation (pneumonia, pulmonary oedema); typically absent in pleural effusion and complete collapse",
+      "x-tier": "Module"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Location of  finding",
+      "enum": [
+        "Right upper lobe",
+        "Right middle lobe",
+        "Right lower lobe",
+        "Left upper lobe",
+        "Lingula",
+        "Left lower lobe",
+        "Central",
+        "Bilateral"
+      ],
+      "x-tier": "Module"
+    },
+    "airBronchogramDistribution": {
+      "type": "string",
+      "title": "Air Bronchogram Distribution",
+      "description": "Extent and location of visible air bronchograms",
+      "enum": [
+        "Focal",
+        "Multifocal",
+        "Diffuse",
+        "Unilateral",
+        "Bilateral"
+      ],
+      "default": "Focal",
+      "x-clinicalSignificance": "Diffuse bilateral air bronchograms in opacified lungs suggest widespread airspace disease such as ARDS or pulmonary oedema",
+      "x-notes": "Bilateral diffuse: ARDS, cardiogenic oedema; Focal: lobar pneumonia, pulmonary infarction",
+      "x-tier": "Module",
+      "x-trigger": "If Air Bronchograms Present"
+    }
+  },
+  "required": [
+    "airBronchograms"
+  ],
+  "reportTemplate": ""
+}

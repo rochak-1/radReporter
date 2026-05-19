@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "tracheostomy-tube",
+  "title": "Tracheostomy Tube",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a tracheostomy tube on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Confirms tracheostomy tube presence and initiates position and complication assessment",
+      "x-notes": "Distinguish from ETT by entry point below the larynx; metal tracheostomy tubes are highly radiopaque",
+      "x-tier": "Module"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Position of the tracheostomy tube tip relative to the carina",
+      "enum": [
+        "Satisfactory (mid-tracheal)",
+        "Too deep (approaching carina)",
+        "Too shallow",
+        "Angulated against tracheal wall",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Malpositioned tracheostomy tube risks carina erosion, selective bronchial ventilation, or tube dislodgement with acute airway loss",
+      "x-notes": "Tip should lie at mid-tracheal level; lateral angulation suggests tube abutting tracheal wall risking pressure erosion and haemorrhage",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "recommendation": {
+      "type": "string",
+      "title": "Recommendation",
+      "description": "Clinical action required based on tracheostomy tube position",
+      "enum": [
+        "No change required",
+        "Reposition tube",
+        "Urgent airway review",
+        "Clinical correlation advised"
+      ],
+      "default": "No change required",
+      "x-clinicalSignificance": "Directs airway team response to malposition before complications such as tracheal erosion or decannulation occur",
+      "x-notes": "Tracheoinnominate artery fistula is a rare but catastrophic complication of inferiorly malpositioned tracheostomy tubes",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

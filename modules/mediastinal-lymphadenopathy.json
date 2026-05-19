@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "mediastinal-lymphadenopathy",
+  "title": "Mediastinal Lymphadenopathy",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of enlarged mediastinal lymph nodes identified on CXR",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Mediastinal lymphadenopathy alters staging, prognosis, and management in malignancy; bilateral symmetric lymphadenopathy in a young patient is the hallmark of sarcoidosis; asymmetric or unilateral adenopathy in an older patient raises malignancy concern",
+      "x-notes": "CXR detects nodes only when significantly enlarged (>1.5 cm); CT is required for definitive nodal assessment; PET-CT is the gold standard for metabolic activity and staging",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying mediastinal lymphadenopathy on CXR",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Lymphadenopathy is frequently underdetected on CXR; paratracheal nodes widen the right paratracheal stripe; subcarinal nodes widen the carina; CT is mandatory when lymphadenopathy is clinically suspected",
+      "x-notes": "Right paratracheal stripe >4 mm suggests right paratracheal lymphadenopathy; aortopulmonary window fullness suggests AP window nodes; carinal splaying >70° suggests subcarinal nodes",
+      "x-tier": "Module"
+    },
+    "distribution": {
+      "type": "array",
+      "title": "Distribution",
+      "description": "Anatomical distribution of mediastinal lymphadenopathy",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Right paratracheal",
+          "Left paratracheal",
+          "Bilateral paratracheal",
+          "Aortopulmonary window",
+          "Subcarinal",
+          "Bilateral hilar",
+          "Unilateral hilar (right)",
+          "Unilateral hilar (left)",
+          "Diffuse mediastinal"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Distribution pattern is the most diagnostically useful feature; bilateral symmetric hilar and paratracheal adenopathy (1-2-3 sign / Pawnbroker sign) is pathognomonic of sarcoidosis; unilateral hilar enlargement in a smoker mandates malignancy exclusion",
+      "x-notes": "Bilateral symmetric (1-2-3 sign): sarcoidosis; Unilateral hilar: lung carcinoma, lymphoma, metastatic nodes, TB; AP window nodes: lymphoma, lung carcinoma (left upper lobe), sarcoidosis; Subcarinal: lymphoma, metastases, TB",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "number": {
+      "type": "string",
+      "title": "Number",
+      "description": "Number of Nodes",
+      "enum": [
+        "Single",
+        "Multiple"
+      ],
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeInMm": {
+      "type": "string",
+      "title": "Size (in mm)",
+      "description": "Size (in mm)",
+      "x-tier": "Module"
+    },
+    "calcification": {
+      "type": "string",
+      "title": "Calcification",
+      "description": "Presence of calcification within mediastinal lymph nodes",
+      "enum": [
+        "Absent",
+        "Present",
+        "Eggshell calcification",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Calcified mediastinal nodes indicate prior granulomatous infection or treated lymphoma; eggshell calcification is highly specific for silicosis and sarcoidosis; dense calcified nodes are typically inactive",
+      "x-notes": "Eggshell calcification: silicosis (pathognomonic), sarcoidosis, treated lymphoma; Dense calcification: old TB (Ranke complex), histoplasmosis; Post-treatment lymphoma nodes commonly calcify after radiotherapy",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "aetiologyCategory": {
+      "type": "string",
+      "title": "Aetiology Category",
+      "description": "Most likely aetiology based on distribution, patient demographics, and associated findings",
+      "enum": [
+        "Sarcoidosis",
+        "Lymphoma",
+        "Lung carcinoma (metastatic nodes)",
+        "Tuberculosis",
+        "Metastatic (extrapulmonary primary)",
+        "Reactive",
+        "Fungal infection",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Aetiology determines urgency and management pathway; malignant nodes require staging and oncological referral; sarcoidosis requires respiratory physician review; TB requires microbiological confirmation and notification",
+      "x-notes": "Bilateral symmetric hilar + paratracheal: sarcoidosis first; Unilateral hilar in smoker >40: lung carcinoma; Bulky mediastinal mass + bilateral nodes in young patient: lymphoma; Calcified + upper zone infiltrates: TB",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

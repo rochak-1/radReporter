@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Diaphragm",
+  "type": "object",
+  "properties": {
+    "presenceVisibility": {
+      "title": "Presence / Visibility",
+      "description": "Visibility and assessability of both hemidiaphragm contours",
+      "x-clinicalSignificance": "Non-visibility of a hemidiaphragm contour indicates silhouette sign from adjacent airspace disease, effusion, or subphrenic pathology",
+      "x-notes": "Silhouette sign with left hemidiaphragm loss suggests lower lobe consolidation or large effusion; technical factors may limit visibility",
+      "type": "string",
+      "enum": [
+        "Visible bilateral",
+        "Right only visible",
+        "Left only visible",
+        "Not visible"
+      ],
+      "default": "Visible bilateral"
+    },
+    "rightHemidiaphragmLevel": {
+      "title": "Right Hemidiaphragm Level",
+      "description": "Position of the right hemidiaphragm relative to the anterior rib count on full inspiration",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Elevated",
+        "Depressed",
+        "Not assessable"
+      ],
+      "default": "Normal"
+    },
+    "leftHemidiaphragmLevel": {
+      "title": "Left Hemidiaphragm Level",
+      "description": "Position of the left hemidiaphragm relative to expected anatomical landmarks on full inspiration",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Elevated",
+        "Depressed",
+        "Not assessable"
+      ],
+      "default": "Normal"
+    },
+    "elevationSeverity": {
+      "title": "Elevation Severity",
+      "description": "Degree of hemidiaphragm elevation above the expected anatomical position",
+      "type": "string",
+      "enum": [
+        "None",
+        "Mild (1 rib space)",
+        "Moderate (2 rib spaces)",
+        "Severe (>2 rib spaces)"
+      ],
+      "default": "None"
+    },
+    "contour": {
+      "title": "Contour",
+      "description": "Shape and regularity of the hemidiaphragm dome",
+      "x-clinicalSignificance": "Flattening indicates air trapping; inversion is a sign of tension physiology; scalloping is a normal variant but may indicate hepatic pathology",
+      "x-notes": "Scalloped right hemidiaphragm: normal variant (eventration-like), diaphragmatic slips; irregular contour raises concern for diaphragmatic tumour or invasion",
+      "type": "string",
+      "enum": [
+        "Normal smooth dome",
+        "Flattened",
+        "Inverted",
+        "Scalloped",
+        "Lobulated",
+        "Irregular"
+      ],
+      "default": "Normal smooth dome"
+    },
+    "costophrenicAngleSharpness": {
+      "title": "Costophrenic Angle Sharpness",
+      "description": "Sharpness of the lateral costophrenic angles bilaterally",
+      "x-clinicalSignificance": "Blunting of the costophrenic angle suggests pleural effusion (>200 mL), pleural thickening, or adjacent consolidation; obliteration implies larger volume or chronic change",
+      "x-notes": "Lateral CXR costophrenic angle blunts with as little as 50 mL; PA view requires ~200 mL; differentiate effusion from pleural thickening by decubitus view",
+      "type": "string",
+      "enum": [
+        "Sharp bilateral",
+        "Blunted right",
+        "Blunted left",
+        "Blunted bilateral",
+        "Obliterated right",
+        "Obliterated left",
+        "Obliterated bilateral"
+      ],
+      "default": "Sharp bilateral"
+    },
+    "cardiophrenicAngle": {
+      "title": "Cardiophrenic Angle",
+      "description": "Assessment of the cardiophrenic angles for abnormal soft tissue or lucency",
+      "x-clinicalSignificance": "Cardiophrenic angle fullness may represent pericardial fat pad, Morgagni hernia, lymphadenopathy, or pericardial cyst; lucency suggests herniated bowel or fat",
+      "x-notes": "Morgagni hernia typically presents as right cardiophrenic angle mass; pericardial cyst is smooth and well-defined",
+      "type": "string",
+      "enum": [
+        "Normal bilateral",
+        "Soft tissue fullness right",
+        "Soft tissue fullness left",
+        "Lucency right",
+        "Lucency left"
+      ],
+      "default": "Normal bilateral"
+    },
+    "subdiaphragmaticFreeAir": {
+      "title": "Subdiaphragmatic Free Air",
+      "description": "Presence of free air beneath one or both hemidiaphragms in erect position",
+      "x-clinicalSignificance": "Subdiaphragmatic free air indicates hollow viscus perforation until proven otherwise; a surgical emergency requiring urgent clinical and CT correlation",
+      "x-notes": "Post-operative free air may persist up to 7–10 days; left-sided free air may be confused with gastric air bubble; Chilaiditi syndrome mimics free air",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present right",
+        "Present left",
+        "Present bilateral",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "subphrenicOpacityCollection": {
+      "title": "Subphrenic Opacity / Collection",
+      "description": "Presence of opacity, air-fluid level, or soft tissue mass below the hemidiaphragm",
+      "x-clinicalSignificance": "Subphrenic collection implies abscess, haematoma, or bile leak post-operatively; displaces the hemidiaphragm superiorly and may produce reactive basal atelectasis or effusion",
+      "x-notes": "Subphrenic abscess: elevated hemidiaphragm + basal atelectasis + ipsilateral effusion triad; CT or ultrasound required for confirmation",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present right",
+        "Present left",
+        "Present bilateral",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    }
+  },
+  "required": [
+    "rightHemidiaphragmLevel",
+    "leftHemidiaphragmLevel"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "chest-drain",
+  "title": "Chest Drain",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a chest drain / intercostal drain on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Confirms chest drain placement and initiates assessment of position relative to the intended pleural target (air vs fluid)",
+      "x-notes": "Includes surgical drains, pigtail catheters, and large-bore thoracostomy tubes; identify all side ports relative to chest wall",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of chest drain insertion",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "x-clinicalSignificance": "Confirms drain is on the correct side relative to the documented indication; wrong-side drain insertion is a never event",
+      "x-notes": "Cross-check drain side with clinical indication documented in the request; bilateral drains may be present post-cardiac surgery",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Anatomical position of the chest drain tip within the pleural space",
+      "enum": [
+        "Satisfactory (apical for air",
+        "basal for fluid)",
+        "Kinked",
+        "Extrapleural",
+        "Fissural",
+        "Intrapulmonary",
+        "Subdiaphragmatic",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Fissural or intrapulmonary positioning impairs drainage efficacy; extrapleural placement provides no pleural drainage and causes pain",
+      "x-notes": "Apical positioning drains pneumothorax; basal positioning drains effusion/haemothorax; fissural tip may drain neither effectively",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sideHolePosition": {
+      "type": "string",
+      "title": "Side Hole Position",
+      "description": "Position of the most proximal side hole relative to the chest wall",
+      "enum": [
+        "All side holes within pleural space",
+        "Side hole at chest wall margin",
+        "Side hole outside chest wall",
+        "Not assessable"
+      ],
+      "default": "All side holes within pleural space",
+      "x-clinicalSignificance": "Side hole outside the pleural space allows air entrainment or soft tissue infusion; results in surgical emphysema and failed drainage",
+      "x-notes": "Side holes are marked by a gap in the radiopaque line; careful inspection at the skin entry point is required on every CXR",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "efficacy": {
+      "type": "string",
+      "title": "Efficacy",
+      "description": "Radiographic assessment of drainage effectiveness based on interval change",
+      "enum": [
+        "Effective (resolved",
+        "improving)",
+        "Partial drainage",
+        "Ineffective (no change)",
+        "Not assessable (first film)"
+      ],
+      "default": "Not assessable",
+      "x-clinicalSignificance": "Assessing interval change determines whether drain repositioning, upsizing, or additional intervention (e.g., fibrinolytics) is required",
+      "x-notes": "Persistent effusion despite drain in situ suggests loculation, blocked tube, or fissural placement; CT chest indicated for problem-solving",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "central-venous-catheter",
+  "title": "Central Venous Catheter",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a central venous catheter (CVC, PICC, or introducer sheath) on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "CVC tip position determines suitability for administration of vasoactive drugs, parenteral nutrition, and CVP monitoring; malposition risks arrhythmia and perforation",
+      "x-notes": "Includes internal jugular, subclavian, femoral, and peripherally inserted central catheters (PICC); trace full course to identify kinking or looping",
+      "x-tier": "Module"
+    },
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "description": "Type of central venous access device identified",
+      "enum": [
+        "CVC (internal jugular)",
+        "CVC (subclavian)",
+        "CVC (femoral)",
+        "PICC",
+        "Introducer sheath",
+        "Tunnelled line",
+        "Port-a-cath",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Device type determines acceptable tip position and influences complication risk profile; PICC lines have lower infection risk but higher thrombosis risk",
+      "x-notes": "Right-sided insertion carries lower risk of pneumothorax for subclavian lines; left-sided lines must traverse further to reach SVC-RA junction",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Anatomical location of the CVC tip",
+      "enum": [
+        "Satisfactory (SVC",
+        "CAJ)",
+        "High (above SVC)",
+        "Low (right atrium)",
+        "Very low (right ventricle)",
+        "Malpositioned (left SVC",
+        "azygos",
+        "subclavian)",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Tip in right atrium or right ventricle risks arrhythmia and perforation; tip above SVC leads to inadequate flow and vessel wall irritation with thrombosis risk",
+      "x-notes": "Ideal position is SVC / cavoatrial junction (CAJ); CAJ projects at right tracheobronchial angle level on CXR; confirm with lateral if uncertain",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "courseAbnormality": {
+      "type": "string",
+      "title": "Course Abnormality",
+      "description": "Abnormality along the course of the catheter between insertion site and tip",
+      "enum": [
+        "None",
+        "Kinked",
+        "Looped",
+        "Coiled",
+        "Crossed midline",
+        "Followed unusual venous route"
+      ],
+      "default": "None",
+      "x-clinicalSignificance": "Kinked or looped catheters impair infusion reliability and increase thrombosis and infection risk; unusual course indicates venous anomaly or malposition",
+      "x-notes": "Left-sided CVC crossing midline to right suggests persistent left SVC draining to coronary sinus; requires cardiology awareness",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "complication": {
+      "type": "array",
+      "title": "Complication",
+      "description": "Immediate post-insertion complication identifiable on CXR",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None identified",
+          "Pneumothorax",
+          "Haemothorax",
+          "Mediastinal widening",
+          "Subcutaneous emphysema",
+          "Pleural effusion"
+        ]
+      },
+      "default": [
+        "None identified"
+      ],
+      "x-clinicalSignificance": "Post-insertion complications are time-critical; pneumothorax and haemothorax require urgent intervention; mediastinal widening suggests venous or arterial injury",
+      "x-notes": "Pneumothorax most common after subclavian approach; all post-insertion CXRs must specifically evaluate for these complications",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

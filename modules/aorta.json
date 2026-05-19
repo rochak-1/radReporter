@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "aorta",
+  "title": "Aorta",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "aorticContour": {
+      "type": "string",
+      "title": "Aortic Contour",
+      "description": "Assessment of the aortic contour from ascending aorta through aortic arch to descending aorta",
+      "enum": [
+        "Normal",
+        "Unfolded",
+        "Prominent ascending aorta",
+        "Prominent aortic knuckle",
+        "Widened descending aorta",
+        "Focal bulge",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Aortic contour abnormalities may indicate aneurysm, dissection, or atherosclerotic ectasia; focal bulge is more concerning than diffuse unfolding; acute change in a hypertensive patient requires urgent CT aortography",
+      "x-notes": "Unfolded aorta: hypertension, atherosclerosis, normal aging; Prominent ascending: aortic stenosis (post-stenotic dilatation), aortic regurgitation; Right-sided arch: tetralogy of Fallot, truncus arteriosus",
+      "x-tier": "Module"
+    },
+    "aorticWidth": {
+      "type": "string",
+      "title": "Aortic Width",
+      "description": "Estimated width of the aorta at the aortic knuckle level",
+      "enum": [
+        "Normal (<4 cm)",
+        "Borderline (4–4.5 cm)",
+        "Aneurysmal (>4.5 cm)",
+        "Not measurable"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Aortic width >4.5 cm at any level defines thoracic aortic aneurysm; progressive enlargement increases rupture risk; accurate measurement requires CT aortography as CXR systematically underestimates true aortic diameter",
+      "x-notes": "CXR significantly underestimates aortic diameter; CT aortography is gold standard; threshold for surgical repair of thoracic aortic aneurysm is typically 5.5 cm (or 5.0 cm in connective tissue disease)",
+      "x-tier": "Module"
+    },
+    "aorticDissectionFeatures": {
+      "type": "string",
+      "title": "Aortic Dissection Features",
+      "description": "Presence of CXR features raising concern for acute aortic dissection",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Aortic dissection is a life-threatening emergency; CXR is insensitive but may show mediastinal widening, aortic knuckle irregularity, or displaced intimal calcification; clinical suspicion mandates CT aortography regardless of CXR findings",
+      "x-notes": "CXR sensitivity for dissection is only 60–80%; a normal CXR does not exclude dissection; CT aortography is mandatory in any patient with acute chest pain and risk factors for dissection",
+      "x-tier": "Module"
+    },
+    "aorticDissectionFeaturesPresent": {
+      "type": "array",
+      "title": "Aortic Dissection Features Present",
+      "description": "Specific CXR features raising concern for aortic dissection",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Mediastinal widening",
+          "Aortic knuckle irregularity",
+          "Displaced intimal calcification (>6 mm from outer wall)",
+          "Left pleural effusion",
+          "Tracheal deviation right",
+          "Depression of left main bronchus",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Displaced intimal calcification is the most specific CXR sign of aortic dissection; left pleural effusion in the context of mediastinal widening suggests haemothorax from aortic leak; multiple features increase specificity",
+      "x-notes": "Intimal calcification displacement >6 mm from outer aortic contour is highly specific for dissection; left-sided haemothorax with widened mediastinum: descending aortic dissection / rupture — immediate CT aortography",
+      "x-tier": "Module",
+      "x-trigger": "If Aortic Dissection Features Present"
+    }
+  },
+  "required": [
+    "aorticContour",
+    "aorticWidth",
+    "aorticDissectionFeatures"
+  ]
+}

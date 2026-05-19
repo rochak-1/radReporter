@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pulmonary-nodule",
+  "title": "Pulmonary Nodule",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a discrete pulmonary nodule (≤3 cm) within the lung parenchyma",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pulmonary nodules may represent primary lung malignancy, metastasis, or benign granuloma; risk stratification based on size, morphology, and clinical risk factors determines follow-up pathway per BTS / Fleischner guidelines",
+      "x-notes": "Nodules ≤3 cm: nodule; >3 cm: mass (higher malignancy probability); incidental nodules require systematic risk stratification; comparison to prior imaging is essential",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in nodule identification on CXR",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "CXR has low sensitivity for pulmonary nodules <1 cm; explicitly stating low confidence mandates CT for definitive characterisation regardless of clinical context",
+      "x-notes": "CXR detects nodules >8–10 mm reliably; nodules <8 mm frequently missed; any clinical suspicion of malignancy warrants CT chest regardless of CXR findings",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pulmonary nodule",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral nodules strongly favour metastatic disease, granulomatous infection, or inflammatory conditions; solitary nodule requires malignancy risk stratification",
+      "x-notes": "Bilateral nodules: metastases (thyroid, renal, colorectal, breast, sarcoma), miliary TB, sarcoidosis, septic emboli, rheumatoid nodules; Solitary: primary lung carcinoma, carcinoid, hamartoma, granuloma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "string",
+      "title": "Zone",
+      "description": "Lung zone location of nodule",
+      "enum": [
+        "Upper",
+        "Mid",
+        "Lower"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Upper zone nodules in a smoker raise greater concern for primary lung carcinoma; upper zone bilateral nodules with clinical risk factors suggest reactivation TB or silicosis",
+      "x-notes": "Upper zone predominance: TB, silicosis, sarcoidosis (mid-upper), coal workers pneumoconiosis; Lower zone: metastases, rheumatoid nodules; No zone predilection: haematogenous metastases",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Maximum diameter of the pulmonary nodule on CXR",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size is the most important determinant of malignancy probability; nodules >3 cm (mass) have >90% malignancy probability; Fleischner and BTS guidelines stratify follow-up based on size thresholds",
+      "x-notes": "Fleischner thresholds (solid, low-risk): <6 mm no routine follow-up; 6–8 mm 6–12 month CT; >8 mm consider PET-CT and MDT; BTS 2015 guidelines use volume doubling time and baseline volume for risk stratification",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour characteristics of the nodule margin",
+      "enum": [
+        "Smooth",
+        "Lobulated",
+        "Spiculated",
+        "Irregular",
+        "Corona radiata",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Spiculated margins and corona radiata are strongly associated with primary lung adenocarcinoma; smooth margins favour benign aetiology but do not exclude malignancy; lobulated margins are indeterminate",
+      "x-notes": "Spiculated: adenocarcinoma, carcinoid (occasionally); Smooth: hamartoma, carcinoid, metastasis, granuloma; Lobulated: indeterminate; CT is required for definitive margin assessment",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "density": {
+      "type": "string",
+      "title": "Density",
+      "description": "Radiographic density of the nodule on CXR",
+      "enum": [
+        "Solid",
+        "Calcified",
+        "Cavitating",
+        "Indeterminate"
+      ],
+      "default": "Solid",
+      "x-clinicalSignificance": "Calcified nodules with central, laminated, or popcorn pattern are almost always benign; cavitating nodules raise concern for malignancy, abscess, or vasculitis; CT required for sub-solid nodule characterisation",
+      "x-notes": "Benign calcification patterns: central, laminated, diffuse, popcorn (hamartoma); Malignant calcification: eccentric; Cavitating nodule: squamous carcinoma, abscess, Wegener granulomatosis, septic embolus",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcificationPattern": {
+      "type": "string",
+      "title": "Calcification Pattern",
+      "description": "Pattern of calcification within a nodule if calcified",
+      "enum": [
+        "Central",
+        "Laminated",
+        "Diffuse",
+        "Popcorn",
+        "Eccentric",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Central, laminated, diffuse, and popcorn calcification patterns are considered benign and may preclude further workup; eccentric calcification does not exclude malignancy and requires CT characterisation",
+      "x-notes": "Popcorn calcification: hamartoma (pathognomonic); Central / laminated / diffuse: healed granuloma (TB, histoplasma); Eccentric: consider carcinoma with engulfed calcification; CT required for pattern confirmation",
+      "x-tier": "Module",
+      "x-trigger": "If Calcified"
+    },
+    "number": {
+      "type": "string",
+      "title": "Number",
+      "description": "Number of pulmonary nodules identified",
+      "enum": [
+        "Solitary",
+        "2–5",
+        "6–10",
+        ">10",
+        "Miliary (innumerable)"
+      ],
+      "default": "Solitary",
+      "x-clinicalSignificance": "Multiplicity significantly alters the differential; miliary nodules indicate haematogenous dissemination; multiple nodules in a patient with known extrapulmonary malignancy indicate pulmonary metastases until proven otherwise",
+      "x-notes": "Miliary pattern: miliary TB, miliary metastases (thyroid, renal), sarcoidosis, histoplasmosis, pneumoconiosis; Multiple bilateral nodules: metastases, septic emboli, rheumatoid, Wegener",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

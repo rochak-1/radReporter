@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "subcutaneous-emphysema",
+  "title": "Subcutaneous Emphysema",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Air within subcutaneous tissue planes, seen as streaky lucencies outlining soft tissues",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "May indicate trauma, pneumothorax, barotrauma, or post-procedural complication",
+      "x-notes": "Correlate with pneumothorax, rib fractures",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in presence of finding",
+      "enum": [
+        "Definite",
+        "Probable",
+        "Possible"
+      ],
+      "x-clinicalSignificance": "Impacts downstream decision support",
+      "x-tier": "Module",
+      "x-trigger": "If Present/Indeterminate"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of involvement",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "x-clinicalSignificance": "Helps localize underlying cause",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "location": {
+      "type": "array",
+      "title": "Location",
+      "description": "Anatomical distribution in soft tissues",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Chest wall",
+          "Neck",
+          "Supraclavicular",
+          "Axilla",
+          "Diffuse"
+        ]
+      },
+      "x-clinicalSignificance": "Guides source (e.g., neck → airway injury)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "array",
+      "title": "Zone",
+      "description": "Vertical distribution in thorax",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Upper",
+          "Mid",
+          "Lower"
+        ]
+      },
+      "x-clinicalSignificance": "Helps correlate with lung pathology",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "shape": {
+      "type": "string",
+      "title": "Shape",
+      "description": "Morphologic pattern of lucencies",
+      "enum": [
+        "Streaky",
+        "Mottled",
+        "Reticular"
+      ],
+      "default": "Streaky",
+      "x-clinicalSignificance": "Typical appearance confirmation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Definition of air collections",
+      "enum": [
+        "Ill-defined",
+        "Well-defined"
+      ],
+      "default": "Ill-defined",
+      "x-clinicalSignificance": "Usually ill-defined in benign spread",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeUnit": {
+      "type": "string",
+      "title": "Size Unit",
+      "x-tier": "Module"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "x-tier": "Module"
+    },
+    "severity": {
+      "type": "string",
+      "title": "Severity",
+      "x-tier": "Module"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

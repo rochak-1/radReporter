@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "anterior-mediastinal-mass",
+  "title": "Anterior Mediastinal Mass",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a mass or opacity in the anterior (prevascular) mediastinal compartment",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Anterior mediastinal masses represent the most common mediastinal masses in adults; thymoma is the most common and is associated with myasthenia gravis; malignant anterior masses require urgent staging",
+      "x-notes": "Anterior mediastinal mass differential (4 Ts): Thymoma / Teratoma (germ cell tumour) / Thyroid (substernal goitre) / Terrible lymphoma; CT chest with contrast is mandatory for characterisation",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying an anterior mediastinal mass on CXR",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Anterior mediastinal masses are frequently subtle on PA CXR and better visualised on lateral view; low confidence mandates CT regardless of clinical context",
+      "x-notes": "Lateral CXR is essential: anterior mass obliterates the retrosternal clear space; loss of the anterior clear space on lateral is the most reliable CXR sign of anterior mediastinal pathology",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of anterior mediastinal mass relative to midline",
+      "enum": [
+        "Midline",
+        "Right-sided",
+        "Left-sided",
+        "Bilateral"
+      ],
+      "default": "Midline",
+      "x-clinicalSignificance": "Laterality helps differentiate aetiology; substernal thyroid typically deviates to one side; thymoma is usually midline or slightly off-midline; teratoma and lymphoma are typically midline",
+      "x-notes": "Asymmetric right-sided anterior mass: thyroid goitre, thymoma; Left-sided: pericardial fat pad, epicardial fat; Midline: thymoma, lymphoma, teratoma, pericardial cyst",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Estimated maximum dimension of the anterior mediastinal mass on CXR",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size determines degree of mass effect on adjacent structures; large anterior masses may compress the trachea, superior vena cava, and cardiac chambers; size guides urgency of CT and biopsy",
+      "x-notes": "Thymoma >5 cm is associated with higher risk of local invasion; large anterior masses causing SVC compression present with SVC syndrome requiring urgent oncological assessment",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour of the anterior mediastinal mass",
+      "enum": [
+        "Well-defined",
+        "Lobulated",
+        "Irregular",
+        "Smooth",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Well-defined smooth margins favour benign aetiology (thymoma, teratoma, thyroid); irregular or lobulated margins suggest malignant invasion or lymphoma; CT required for definitive margin assessment",
+      "x-notes": "Smooth well-defined: thymoma (low-risk), pericardial cyst, lipoma; Lobulated: lymphoma, invasive thymoma; Irregular: malignant germ cell tumour, invasive thymoma, metastatic nodes",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcification": {
+      "type": "string",
+      "title": "Calcification",
+      "description": "Presence of calcification within the anterior mediastinal mass",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Calcification within an anterior mass narrows the differential; eggshell calcification suggests teratoma; curvilinear calcification is seen in thymoma; stippled calcification may indicate thyroid origin",
+      "x-notes": "Calcified anterior mass: teratoma (eggshell / amorphous), thymoma (curvilinear), thyroid goitre (coarse, dense); lymphoma rarely calcifies before treatment; post-treatment lymphoma calcification is common",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "trachealCompression": {
+      "type": "string",
+      "title": "Tracheal Compression",
+      "description": "Evidence of tracheal compression or deviation by the anterior mass",
+      "enum": [
+        "Absent",
+        "Tracheal narrowing",
+        "Tracheal deviation right",
+        "Tracheal deviation left",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Tracheal compression by an anterior mediastinal mass is a clinical emergency indicating impending airway obstruction; biopsy under general anaesthesia carries high risk of complete airway collapse",
+      "x-notes": "Tracheal compression by anterior mass: substernal thyroid (most common compressive cause), large lymphoma, giant thymoma; anaesthetic risk assessment mandatory before any planned intervention",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedFeatures": {
+      "type": "array",
+      "title": "Associated Features",
+      "description": "Radiographic features associated with the anterior mediastinal mass",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "SVC syndrome (unilateral arm oedema opacity)",
+          "Pleural effusion",
+          "Pericardial effusion",
+          "Rib destruction",
+          "Elevated hemidiaphragm",
+          "Lung involvement"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated features indicate local invasion or systemic disease; SVC syndrome implies venous compression or invasion requiring urgent oncological management; pericardial effusion suggests pericardial involvement",
+      "x-notes": "SVC syndrome with anterior mass: lymphoma, malignant thymoma, germ cell tumour; Pericardial effusion: thymoma, lymphoma, metastatic disease; Rib destruction: invasive thymoma, malignant germ cell tumour",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

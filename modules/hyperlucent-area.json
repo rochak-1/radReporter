@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "hyperlucent-area",
+  "title": "Hyperlucent  Area",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of abnormally increased lucency in one or both lungs",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Unilateral hyperlucency is a red flag requiring systematic exclusion of pneumothorax, Swyer-James syndrome, and compensatory hyperinflation; bilateral hyperlucency indicates obstructive lung disease",
+      "x-notes": "Always exclude pneumothorax first; compare vascular markings: absent in pneumothorax, reduced but present in Swyer-James, normal in contralateral effusion causing apparent ipsilateral hyperlucency",
+      "x-tier": "Module"
+    },
+    "sizeInMm": {
+      "type": "string",
+      "title": "Size (in mm)",
+      "description": "Size (in mm)",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of abnormal hyperlucency",
+      "enum": [
+        "Unilateral right",
+        "Unilateral left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Unilateral hyperlucency has a defined differential requiring systematic evaluation; bilateral hyperlucency is most commonly COPD or asthma",
+      "x-notes": "Unilateral: pneumothorax, Swyer-James, compensatory hyperinflation (contralateral collapse/effusion), Poland syndrome, pulmonary embolism (Westermark sign); Bilateral: COPD, asthma, bilateral PE",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zonality": {
+      "type": "string",
+      "title": "Zonality",
+      "description": "Zone",
+      "enum": [
+        "Upper",
+        "Middle",
+        "Lower"
+      ],
+      "x-tier": "Module"
+    },
+    "vascularMarkingsInHyperlucentZone": {
+      "type": "string",
+      "title": "Vascular Markings in Hyperlucent Zone",
+      "description": "Assessment of pulmonary vascular markings within the hyperlucent area",
+      "enum": [
+        "Absent",
+        "Markedly reduced",
+        "Mildly reduced",
+        "Normal"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Absent vascular markings confirm pneumothorax or complete vascular obstruction; reduced markings suggest Swyer-James or pulmonary embolism; normal markings with apparent hyperlucency suggest contralateral pathology or technical factors",
+      "x-notes": "Absent markings beyond pleural line: pneumothorax; Absent markings without pleural line: massive PE, complete vascular occlusion; Reduced markings with small hilum: Swyer-James; Normal markings: technical or contralateral pathology",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "sizeInMm"
+  ]
+}

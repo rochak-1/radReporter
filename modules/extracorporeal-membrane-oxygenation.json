@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "extracorporeal-membrane-oxygenation",
+  "title": "Extracorporeal Membrane Oxygenation",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of ECMO cannulas on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "ECMO provides cardiopulmonary bypass support in refractory cardiac or respiratory failure; cannula position is critical to circuit efficiency and safety",
+      "x-notes": "VA-ECMO: arterial return + venous drainage cannulas; VV-ECMO: dual-lumen single cannula or two venous cannulas; identify configuration from cannula course",
+      "x-tier": "Module"
+    },
+    "configuration": {
+      "type": "string",
+      "title": "Configuration",
+      "description": "Type of ECMO circuit based on cannula arrangement",
+      "enum": [
+        "VV-ECMO",
+        "VA-ECMO",
+        "VAV-ECMO",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Configuration determines physiological support offered; VV supports oxygenation only; VA supports both oxygenation and cardiac output",
+      "x-notes": "VA-ECMO arterial cannula typically in femoral artery with tip in descending aorta; venous cannula tip should be at RA/IVC junction",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "venousCannulaTip": {
+      "type": "string",
+      "title": "Venous Cannula Tip",
+      "description": "Position of the venous drainage cannula tip",
+      "enum": [
+        "Satisfactory (RA",
+        "IVC junction)",
+        "Too high (SVC)",
+        "Too low (IVC)",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "Malpositioned venous cannula causes recirculation (VV-ECMO) or inadequate venous drainage reducing circuit flow and oxygenation efficacy",
+      "x-notes": "Dual-lumen VV cannula tip should direct reinfusion jet toward the tricuspid valve; confirm with echocardiography when possible",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

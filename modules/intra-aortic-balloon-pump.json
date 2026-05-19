@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "intra-aortic-balloon-pump",
+  "title": "Intra-aortic Balloon Pump",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of an intra-aortic balloon pump (IABP) catheter on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "IABP provides cardiac mechanical support in cardiogenic shock and high-risk PCI; correct tip position is essential to avoid organ malperfusion",
+      "x-notes": "IABP appears as a radiopaque catheter with a prominent tip marker; balloon itself is not visible unless calcified aorta outlines it",
+      "x-tier": "Module"
+    },
+    "tipPosition": {
+      "type": "string",
+      "title": "Tip Position",
+      "description": "Position of the IABP radiopaque tip marker relative to anatomical landmarks",
+      "enum": [
+        "Satisfactory (2–3 cm distal to left subclavian artery origin)",
+        "Too high (above left subclavian)",
+        "Too low (at or below coeliac axis)",
+        "Not assessable"
+      ],
+      "default": "Satisfactory",
+      "x-clinicalSignificance": "High IABP position occludes the left subclavian artery causing left arm ischaemia or stroke; low position occludes visceral vessels causing bowel or renal ischaemia",
+      "x-notes": "Tip should project at the level of the aortic knuckle / carina; daily CXR essential as IABP migrates with patient movement",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

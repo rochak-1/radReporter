@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "cavitary-lesion",
+  "title": "Cavitary Lesion",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a pulmonary cavity (air-containing space with a defined wall) within the lung parenchyma",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Cavitary lesions indicate necrosis within a pulmonary process; aetiology ranges from infection to primary malignancy to vasculitis; wall thickness and internal features guide the differential diagnosis",
+      "x-notes": "Cavity defined as air space >1 cm with wall thickness >1 mm; thin-walled cavity (≤4 mm): benign; thick-walled irregular: malignancy or abscess; always distinguish from bulla (no wall) and pneumatocele",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of cavitary lesion",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral cavitary lesions favour vasculitis (Granulomatosis with polyangiitis), septic emboli, or multiple metastases; unilateral single cavity favours abscess, primary squamous carcinoma, or TB",
+      "x-notes": "Bilateral cavities: GPA (Wegener), septic emboli (tricuspid endocarditis, IV drug use), squamous metastases; Unilateral: lung abscess, squamous carcinoma, TB, aspergilloma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "string",
+      "title": "Zone",
+      "description": "Lung zone location of cavitary lesion",
+      "enum": [
+        "Upper",
+        "Mid",
+        "Lower"
+      ],
+      "default": "Upper",
+      "x-clinicalSignificance": "Upper zone cavitation strongly favours tuberculosis or aspergilloma (in pre-existing cavity); lower zone cavitation favours lung abscess (aspiration)",
+      "x-notes": "Upper zone cavity: TB (reactivation), aspergilloma, squamous carcinoma; Lower zone cavity: lung abscess (aspiration, anaerobic), infected bulla",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "wallThickness": {
+      "type": "string",
+      "title": "Wall Thickness",
+      "description": "Estimated wall thickness of the dominant cavity",
+      "enum": [
+        "Thin-walled (≤4 mm)",
+        "Intermediate (5–15 mm)",
+        "Thick-walled (>15 mm)",
+        "Variable",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Wall thickness is the most useful CXR predictor of aetiology; thin-walled cavities are almost always benign; thick irregular walls strongly favour squamous carcinoma or lung abscess; CT required for accurate measurement",
+      "x-notes": "Thin (≤4 mm): benign cyst, bulla, healed abscess, Pneumocystis pneumatocele; Intermediate: TB, fungal; Thick irregular (>15 mm): squamous carcinoma, lung abscess; Nodular inner wall: malignancy",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "internalFeatures": {
+      "type": "string",
+      "title": "Internal Features",
+      "description": "Contents or internal features of the cavity",
+      "enum": [
+        "Air-filled",
+        "Air-fluid level",
+        "Fungal ball (intracavitary mass)",
+        "Satellite nodules",
+        "Septations",
+        "Indeterminate"
+      ],
+      "default": "Air-filled",
+      "x-clinicalSignificance": "Air-fluid level indicates active infection (abscess); fungal ball (Monod sign) with crescent of air indicates aspergilloma in a pre-existing cavity; satellite nodules suggest TB or fungal infection",
+      "x-notes": "Air-fluid level: lung abscess, cavitating carcinoma with necrosis, empyema necessitans; Aspergilloma: mobile intracavitary mass, crescent sign, pre-existing upper zone cavity; Satellite nodules: TB, histoplasmosis",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "aetiologyCategory": {
+      "type": "string",
+      "title": "Aetiology Category",
+      "description": "Most likely aetiology of the cavitary lesion",
+      "enum": [
+        "Lung abscess",
+        "Tuberculosis",
+        "Fungal (aspergilloma)",
+        "Primary lung carcinoma (squamous)",
+        "Metastasis",
+        "Vasculitis (GPA)",
+        "Septic emboli",
+        "Bulla",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Aetiology determines urgency and management; lung abscess requires prolonged antibiotic therapy; squamous carcinoma requires urgent staging and MDT referral; GPA requires immunosuppression",
+      "x-notes": "CT chest and bronchoscopy are required for definitive characterisation; sputum culture, IGRA, ANCA, and fungal serology guide microbiological and immunological workup",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

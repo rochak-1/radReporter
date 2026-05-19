@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "degenerative-changes",
+  "title": "Degenerative Changes",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "title": "Degenerative Changes",
+      "description": "Presence of any visible degenerative change affecting the thoracic spine on CXR",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "Degenerative spinal changes may contribute to thoracic kyphosis, restricted chest wall compliance, and reduced pulmonary function; severe changes alter mediastinal and paravertebral contour interpretation",
+      "x-notes": "Degenerative changes are common incidental findings in adults over 50; however, they must be distinguished from inflammatory, infective, and malignant spinal pathology"
+    },
+    "features": {
+      "title": "Degenerative Features",
+      "description": "Specific degenerative features identified across the visible thoracic spine",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Disc space narrowing", "Endplate sclerosis", "Osteophyte formation", "Anterior osteophytes", 
+          "Lateral osteophytes", "Bridging osteophytes (syndesmophytes)", "Vacuum disc phenomenon", 
+          "Facet joint sclerosis", "Intervertebral foraminal narrowing", "Vertebral endplate irregularity", 
+          "Calcified disc", "Schmorl nodes", "None"
+        ]
+      },
+      "x-clinicalSignificance": "Each feature carries specific clinical relevance: bridging osteophytes may mimic syndesmophytes of ankylosing spondylitis; vacuum disc excludes active infection; Schmorl nodes indicate prior endplate failure from axial loading",
+      "x-notes": "Disc space narrowing alone is non-specific; combined with endplate destruction and paravertebral soft tissue it raises concern for discitis-osteomyelitis; vacuum disc phenomenon effectively excludes active infection at that level"
+    },
+    "level": {
+      "title": "Level",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"]
+      }
+    },
+    "distribution": {
+      "title": "Distribution of Changes",
+      "description": "Vertebral levels and distribution pattern of degenerative changes",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Focal (single level)", "Multilevel (non-contiguous)", "Diffuse (contiguous)"]
+      },
+      "x-clinicalSignificance": "Distribution guides clinical correlation; focal single-level severe changes may indicate prior trauma or Scheuermann disease rather than typical spondylosis; thoracolumbar junction changes are clinically significant for compression fracture risk",
+      "x-notes": "Scheuermann disease: multilevel anterior vertebral wedging with endplate irregularity in young patients; DISH: flowing anterior osteophytes spanning ≥4 contiguous levels with preserved disc height"
+    },
+    "severity": {
+      "title": "Severity",
+      "description": "Overall severity of degenerative changes across the thoracic spine",
+      "type": "string",
+      "enum": ["Mild (early osteophytes / minimal disc narrowing)", "Moderate (multi-level disc narrowing with osteophytes)", "Severe (advanced disc collapse / bridging / deformity)"],
+      "default": "Mild",
+      "x-clinicalSignificance": "Severity correlates with degree of thoracic rigidity and chest wall restriction; severe diffuse changes suggest DISH or advanced spondylosis with potential significant reduction in thoracic mobility and respiratory excursion",
+      "x-notes": "Severe bridging at ≥4 levels with flowing anterior ossification and preserved disc height: consider DISH (Forestier disease); severe changes with disc destruction and endplate erosion: consider inflammatory spondyloarthropathy"
+    },
+    "dishPattern": {
+      "title": "DISH Pattern",
+      "description": "Presence of features consistent with diffuse idiopathic skeletal hyperostosis",
+      "type": "string",
+      "enum": ["Absent", "Present", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "DISH causes marked thoracic rigidity and significantly reduces chest wall compliance; associated with metabolic syndrome, type 2 diabetes, and obesity; flowing ossification may mimic ankylosing spondylitis",
+      "x-notes": "DISH criteria (Resnick): flowing ossification along ≥4 contiguous vertebrae, preserved disc height, absent sacroiliac joint ankylosis; ankylosing spondylitis: thin syndesmophytes, sacroiliac fusion, bamboo spine"
+    },
+    "alignmentChange": {
+      "title": "Alignment Change",
+      "description": "Spinal alignment abnormality attributable to or associated with degenerative change",
+      "type": "string",
+      "enum": ["None", "Degenerative scoliosis", "Degenerative kyphosis", "Lateral listhesis", "Indeterminate"],
+      "default": "None",
+      "x-clinicalSignificance": "Degenerative scoliosis and kyphosis cause progressive restrictive lung disease; lateral listhesis indicates significant structural instability and may compress exiting nerve roots",
+      "x-notes": "Degenerative scoliosis typically develops in adults over 60 with asymmetric disc and facet degeneration; distinguish from idiopathic scoliosis by age of onset and associated endplate changes"
+    },
+    "comparison": {
+      "title": "Comparison to Prior",
+      "description": "Interval change in degenerative findings compared to available prior imaging",
+      "type": "string",
+      "enum": ["Not applicable (no prior)", "Stable", "Progressed", "New level involved", "Improved", "Indeterminate"],
+      "default": "Not applicable",
+      "x-clinicalSignificance": "Interval progression of degenerative changes over a short period should prompt consideration of an alternative or superimposed diagnosis such as infection, collapse, or malignancy",
+      "x-notes": "Rapid disc space loss over weeks to months is more consistent with discitis than degeneration; stability over years confirms benign degenerative aetiology"
+    }
+  },
+  "required": ["presence"]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "rib-lesion",
+  "title": "Rib Lesion",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "title": "Rib Lesion - Non-traumatic",
+      "description": "Presence of a non-traumatic focal rib lesion (lytic, sclerotic, or expansile)",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "Non-traumatic rib lesions may represent metastatic disease, myeloma, primary bone tumour, or benign entities; lytic lesions in a known malignancy patient indicate skeletal metastases",
+      "x-notes": "Myeloma produces punched-out lytic lesions; metastases may be lytic (lung, renal, thyroid) or sclerotic (prostate, breast); fibrous dysplasia causes expansile ground-glass lesion"
+    },
+    "type": {
+      "title": "Lesion Type",
+      "description": "Radiographic character of the non-traumatic rib lesion",
+      "type": "string",
+      "enum": ["Lytic", "Sclerotic", "Mixed lytic-sclerotic", "Expansile", "Periosteal reaction", "Soft tissue component", "Indeterminate"],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Lesion type narrows the differential; aggressive periosteal reaction or soft tissue mass implies primary malignancy or aggressive metastasis requiring urgent staging",
+      "x-notes": "Benign: fibrous dysplasia (ground-glass, expansile, ribs 3-5), simple bone cyst, enchondroma; Malignant: metastasis, myeloma, chondrosarcoma, Ewing sarcoma"
+    }
+  },
+  "required": ["presence"]
+}

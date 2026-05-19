@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "mass",
+  "title": "Mass",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "Presence": {
+      "title": "Presence",
+      "description": "Is it present?",
+      "type": "string",
+      "enum": [
+        "Present",
+        "Absent",
+        "Cannot Say"
+      ],
+      "default": "Absent"
+    },
+    "VOlume": {
+      "title": "Volume (in mL)",
+      "description": "Volume",
+      "type": "number",
+      "default": 100
+    }
+  },
+  "required": [
+    "Presence"
+  ],
+  "reportTemplate": "There is @@VOlume mass. woo hoo!"
+}

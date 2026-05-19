@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "mucoid-impaction-bronchocele",
+  "title": "Mucoid Impaction / Bronchocele",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of mucus-filled dilated bronchus appearing as tubular or finger-in-glove opacity",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Indicates bronchial obstruction with distal mucus plugging; may be the only sign of an endobronchial lesion or ABPA",
+      "x-notes": "ABPA (classic finger-in-glove), central obstructing tumour, bronchial atresia, asthma; confirm and characterise with CT",
+      "x-tier": "Module"
+    },
+    "mucoidImpactionLocation": {
+      "type": "array",
+      "title": "Mucoid Impaction Location",
+      "description": "Anatomical location of mucoid impaction or bronchocele",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Right upper lobe",
+          "Right middle lobe",
+          "Right lower lobe",
+          "Left upper lobe",
+          "Lingula",
+          "Left lower lobe",
+          "Central",
+          "Bilateral"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Location guides identification of obstructing aetiology and correlates with lobar distribution of ABPA or atresia",
+      "x-notes": "Upper lobe predominance favours ABPA; central location raises concern for endobronchial tumour",
+      "x-tier": "Module",
+      "x-trigger": "If Mucoid Impaction Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

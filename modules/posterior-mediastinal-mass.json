@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "posterior-mediastinal-mass",
+  "title": "Posterior Mediastinal Mass",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a mass or opacity in the posterior (paravertebral) mediastinal compartment",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Posterior mediastinal masses are most commonly neurogenic tumours in adults and children; vertebral destruction or rib involvement indicates aggressive pathology; CT and MRI are required for definitive characterisation and surgical planning",
+      "x-notes": "Posterior mediastinal mass differential: Neurogenic tumour (schwannoma, neurofibroma, ganglioneuroblastoma), oesophageal lesion, descending aortic aneurysm, lateral meningocele, extramedullary haematopoiesis, vertebral lesion",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in identifying an anterior mediastinal mass on CXR",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Anterior mediastinal masses are frequently subtle on PA CXR and better visualised on lateral view; low confidence mandates CT regardless of clinical context",
+      "x-notes": "Lateral CXR is essential: anterior mass obliterates the retrosternal clear space; loss of the anterior clear space on lateral is the most reliable CXR sign of anterior mediastinal pathology",
+      "x-tier": "Module"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Estimated maximum dimension of the anterior mediastinal mass on CXR",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour of the anterior mediastinal mass",
+      "enum": [
+        "Well-defined",
+        "Lobulated",
+        "Irregular",
+        "Smooth",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcification": {
+      "type": "string",
+      "title": "Calcification",
+      "description": "Presence of calcification within the  mediastinal mass",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of posterior mediastinal mass",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral",
+        "Midline"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral paravertebral masses strongly favour extramedullary haematopoiesis in the context of chronic haemolytic anaemia; lateral meningocele is associated with neurofibromatosis type 1",
+      "x-notes": "Bilateral fusiform paravertebral masses: extramedullary haematopoiesis (thalassaemia, sickle cell, myelofibrosis); Unilateral: neurogenic tumour, oesophageal duplication cyst; Midline: oesophageal lesion, descending aortic aneurysm",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "vertebralInvolvement": {
+      "type": "string",
+      "title": "Vertebral Involvement",
+      "description": "Presence of associated vertebral body abnormality adjacent to the posterior mediastinal mass",
+      "enum": [
+        "Absent",
+        "Vertebral erosion",
+        "Vertebral destruction",
+        "Rib erosion",
+        "Foraminal enlargement",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Vertebral erosion adjacent to a posterior mass strongly suggests malignant invasion or dumbbell neurogenic tumour extending through the intervertebral foramen; MRI spine is mandatory to assess intraspinal extension",
+      "x-notes": "Foraminal enlargement with posterior mass: dumbbell neurogenic tumour with intraspinal extension — requires neurosurgical co-management; Vertebral destruction: malignant neurogenic tumour, metastasis, Pott disease",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

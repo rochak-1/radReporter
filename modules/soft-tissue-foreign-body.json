@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "soft-tissue-foreign-body",
+  "title": "Soft tissue foreign body",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Radio-opaque or radio-lucent object projected within chest wall soft tissues, not representing native anatomy",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Foreign bodies may be incidental, iatrogenic, or forensically significant; must be documented",
+      "x-notes": "Distinguish from iatrogenic devices (pacing lead, port, drain) — these should be reported separately under medical devices",
+      "x-tier": "Module"
+    },
+    "radioOpacity": {
+      "type": "string",
+      "title": "Radio-opacity",
+      "description": "Radiodensity of the foreign body relative to soft tissue",
+      "enum": [
+        "Radio-opaque (metallic)",
+        "Radio-opaque (non-metallic dense)",
+        "Intermediate density",
+        "Radiolucent"
+      ],
+      "default": "Radio-opaque (metallic)",
+      "x-clinicalSignificance": "Determines visibility and likelihood of further imaging needed (radiolucent FB often requires US/CT)",
+      "x-notes": "Wood, plastic, glass (non-leaded): often radiolucent on CXR; metallic: reliable CXR detection",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of the chest wall",
+      "enum": [
+        "Right",
+        "Left",
+        "Midline",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Required for clinical localisation and surgical planning",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Anatomical region of foreign body",
+      "enum": [
+        "Subcutaneous — anterior chest",
+        "Subcutaneous — lateral chest",
+        "Subcutaneous — posterior chest",
+        "Chest wall — muscular layer",
+        "Axilla",
+        "Neck",
+        "supraclavicular",
+        "Projected over lung field"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Precise location essential for surgical extraction planning and complication assessment",
+      "x-notes": "2D CXR cannot reliably separate anterior from posterior; lateral view or CT mandatory for depth localisation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "string",
+      "title": "Zone",
+      "description": "Vertical zone of chest where FB projects",
+      "enum": [
+        "Upper",
+        "Mid",
+        "Lower"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Aids localisation in conjunction with laterality and location fields",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "morphology": {
+      "type": "string",
+      "title": "Morphology",
+      "description": "Shape of the foreign body — aids material identification",
+      "enum": [
+        "Linear",
+        "needle-like",
+        "Fragmented",
+        "Pellet",
+        "shot",
+        "Irregular",
+        "Geometric"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Morphology suggests mechanism (ballistic, penetrating trauma, iatrogenic, retained surgical)",
+      "x-notes": "Pellet pattern: shotgun; linear: needle, suture wire, broken drain; geometric: bullet, surgical implant fragment",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "number": {
+      "type": "string",
+      "title": "Number",
+      "description": "Count of discrete foreign body fragments visible",
+      "enum": [
+        "Single",
+        "Multiple (<5)",
+        "Multiple (≥5)"
+      ],
+      "default": "Single",
+      "x-clinicalSignificance": "Multiple fragments suggest shotgun injury or shattered object; impacts extraction complexity",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeLargestFragment": {
+      "type": "string",
+      "title": "Size (largest fragment)",
+      "description": "Maximum dimension of the largest visible fragment",
+      "enum": [
+        "Free numeric entry"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size relevant to extraction feasibility and risk of migration or erosion",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeUnit": {
+      "type": "string",
+      "title": "Size unit",
+      "description": "—",
+      "enum": [
+        "mm",
+        "cm"
+      ],
+      "default": "mm",
+      "x-clinicalSignificance": "—",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If size entered"
+    },
+    "associatedComplications": {
+      "type": "array",
+      "title": "Associated complications",
+      "description": "Visible sequelae in surrounding soft tissue or adjacent structures",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None visible",
+          "Adjacent soft tissue swelling",
+          "Pneumothorax",
+          "Haemothorax",
+          "Rib fracture",
+          "Surgical emphysema"
+        ]
+      },
+      "default": [
+        "None visible"
+      ],
+      "x-clinicalSignificance": "Complications change urgency — pneumothorax or haemothorax requires immediate management",
+      "x-notes": "CXR has limited sensitivity for occult pneumothorax; CT recommended in trauma context regardless",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "clinicalRecommendation": {
+      "type": "array",
+      "title": "Clinical recommendation",
+      "description": "Suggested next step",
+      "items": {
+        "type": "string",
+        "enum": [
+          "No action",
+          "Lateral CXR for depth localisation",
+          "CT chest for precise localisation",
+          "Ultrasound for radiolucent FB",
+          "Urgent clinical review"
+        ]
+      },
+      "default": [
+        "Lateral CXR for depth localisation"
+      ],
+      "x-clinicalSignificance": "CXR alone rarely sufficient for planning; cross-sectional imaging usually required",
+      "x-notes": "MRI contraindicated until metallic FB excluded; always flag if MRI planned",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

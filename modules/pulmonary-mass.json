@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pulmonary-mass",
+  "title": "Pulmonary Mass",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a pulmonary opacity >3 cm in diameter",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "A pulmonary mass (>3 cm) carries >90% probability of malignancy in an adult smoker and requires urgent CT chest, PET-CT, and MDT review; rapid diagnosis and staging determines resectability and treatment",
+      "x-notes": "Primary lung carcinoma most common cause; distinguish from consolidation (air bronchograms), collapse (volume loss), and pleural mass (obtuse chest wall angle)",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pulmonary mass",
+      "enum": [
+        "Right",
+        "Left"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Side determines surgical approach and proximity to mediastinal structures; left-sided mass near the hilum raises concern for left main bronchus involvement affecting resectability",
+      "x-notes": "Right lung more commonly affected by primary lung carcinoma due to greater volume; right upper lobe is most common site for bronchogenic carcinoma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "zone": {
+      "type": "string",
+      "title": "Zone",
+      "description": "Lung zone location of the mass",
+      "enum": [
+        "Upper",
+        "Mid",
+        "Lower",
+        "Hilar",
+        "Perihilar"
+      ],
+      "default": "Upper",
+      "x-clinicalSignificance": "Upper zone mass in a smoker is highly suspicious for primary lung carcinoma; hilar or perihilar mass may represent central carcinoma with hilar nodal involvement or primary hilar malignancy",
+      "x-notes": "Upper lobe: squamous carcinoma, adenocarcinoma; Hilar: small cell carcinoma, centrally arising squamous carcinoma; Lower lobe: adenocarcinoma more common",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Maximum diameter of the pulmonary mass on CXR",
+      "enum": [
+        "—"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Size determines T-stage in lung cancer; T1: ≤3 cm, T2: >3–5 cm, T3: >5–7 cm, T4: >7 cm; CXR size is an approximation and CT measurement is required for formal staging",
+      "x-notes": "CXR systematically underestimates mass size due to projection; CT with multiplanar reconstruction provides accurate size measurement for TNM staging",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour characteristics of the mass border",
+      "enum": [
+        "Smooth",
+        "Lobulated",
+        "Spiculated",
+        "Irregular",
+        "Cavitating",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Spiculated or irregular margins strongly favour primary lung carcinoma; smooth well-defined margin may indicate carcinoid, metastasis, or benign mass; cavitation within a mass raises concern for squamous carcinoma or abscess",
+      "x-notes": "Cavitating mass: squamous carcinoma (thick irregular wall), lung abscess (air-fluid level), Wegener granulomatosis, lymphoma post-treatment; Smooth: carcinoid, metastasis, hamartoma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "density": {
+      "type": "string",
+      "title": "Density",
+      "description": "Radiographic density of the nodule on CXR",
+      "enum": [
+        "Solid",
+        "Calcified",
+        "Cavitating",
+        "Indeterminate"
+      ],
+      "default": "Solid",
+      "x-notes": "Benign calcification patterns: central, laminated, diffuse, popcorn (hamartoma); Malignant calcification: eccentric; Cavitating nodule: squamous carcinoma, abscess, Wegener granulomatosis, septic embolus",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "calcificationPattern": {
+      "type": "string",
+      "title": "Calcification Pattern",
+      "description": "Pattern of calcification within a nodule if calcified",
+      "enum": [
+        "Central",
+        "Laminated",
+        "Diffuse",
+        "Popcorn",
+        "Eccentric",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-notes": "Popcorn calcification: hamartoma (pathognomonic); Central / laminated / diffuse: healed granuloma (TB, histoplasma); Eccentric: consider carcinoma with engulfed calcification; CT required for pattern confirmation",
+      "x-tier": "Module",
+      "x-trigger": "If Calcified"
+    },
+    "associatedFeatures": {
+      "type": "array",
+      "title": "Associated Features",
+      "description": "Radiographic features associated with the pulmonary mass",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Ipsilateral hilar enlargement",
+          "Mediastinal widening",
+          "Pleural effusion",
+          "Rib destruction",
+          "Ipsilateral collapse",
+          "Elevation of hemidiaphragm (phrenic palsy)",
+          "Satellite nodules",
+          "None"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated features upstage disease and alter management; hilar or mediastinal involvement indicates N2/N3 nodal disease; pleural effusion suggests M1a metastatic disease; phrenic palsy indicates T4 disease",
+      "x-notes": "Phrenic palsy (elevated hemidiaphragm) with central mass: phrenic nerve invasion — T4 disease, inoperable; Pleural effusion with mass: M1a — requires pleural fluid cytology; Rib destruction: chest wall invasion — T3",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

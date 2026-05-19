@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hand",
+  "type": "object",
+  "properties": {
+    "assessability": {
+      "type": "string",
+      "title": "Assessability",
+      "description": "Overall assessability of the lung parenchyma",
+      "enum": ["Assessable", "Limited (technical factors)", "Limited (pathology)"],
+      "default": "Assessable"
+    },
+    "lungVolumes": {
+      "type": "string",
+      "title": "Lung Volumes",
+      "description": "Overall assessment of lung volumes based on rib count",
+      "enum": ["Normal", "Reduced bilateral", "Reduced unilateral"],
+      "default": "Normal"
+    },
+    "lungLucency": {
+      "type": "string",
+      "title": "Lung Lucency",
+      "description": "Overall assessment of lung lucency bilaterally",
+      "enum": ["Normal", "Increased bilateral", "Increased unilateral"],
+      "default": "Normal"
+    }
+  },
+  "required": ["assessability", "lungVolumes", "lungLucency"]
+}

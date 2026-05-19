@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pulmonary Vasculature",
+  "type": "object",
+  "properties": {
+    "presenceAssessability": {
+      "title": "Presence / Assessability",
+      "description": "Overall assessability of the pulmonary vasculature on the current radiograph",
+      "x-clinicalSignificance": "Non-assessable vasculature due to technical factors limits detection of pulmonary oedema, pulmonary hypertension, and vascular redistribution; determines reliability of all subsequent vascular fields",
+      "x-notes": "Overlying pleural effusion, consolidation, or poor penetration may obscure vascular markings; explicitly state limitation to guide clinical correlation",
+      "type": "string",
+      "enum": [
+        "Assessable",
+        "Limited (technical factors)",
+        "Non-assessable"
+      ],
+      "default": "Assessable"
+    },
+    "vascularMarkingsOverall": {
+      "type": "string",
+      "title": "Vascular Markings — Overall",
+      "description": "General assessment of pulmonary vascular marking prominence bilaterally",
+      "enum": [
+        "Normal",
+        "Increased",
+        "Decreased",
+        "Asymmetric",
+        "Indeterminate"
+      ],
+      "default": "Normal",
+      "x-clinicalSignificance": "Increased markings indicate elevated pulmonary blood flow or venous pressure; decreased markings suggest oligaemia from reduced flow; asymmetry raises concern for unilateral pathology affecting perfusion",
+      "x-notes": "Increased: left-to-right shunt, pulmonary oedema, pulmonary venous hypertension; Decreased: pulmonary embolism, emphysema, pulmonary atresia; Asymmetric: Swyer-James, unilateral PE, hypoplastic lung",
+      "x-tier": "Default"
+    },
+    "vascularDistribution": {
+      "title": "Vascular Distribution",
+      "description": "Pattern of vascular marking distribution across the lung zones",
+      "type": "string",
+      "enum": [
+        "Normal (lower zone predominance)",
+        "Upper lobe diversion",
+        "Cephalisation",
+        "Diffuse uniform",
+        "Lower zone predominance increased",
+        "Indeterminate"
+      ],
+      "default": "Normal (lower zone predominance)"
+    },
+    "pulmonaryVenousHypertensionStage": {
+      "title": "Pulmonary Venous Hypertension — Stage",
+      "description": "Staged assessment of pulmonary venous hypertension based on radiographic vascular pattern",
+      "x-clinicalSignificance": "Staging pulmonary venous hypertension on CXR guides urgency of intervention; Stage 3 alveolar oedema is a medical emergency requiring immediate haemodynamic support and diuresis",
+      "x-notes": "Stage 1: vessel equalisation, upper lobe recruitment; Stage 2: Kerley B lines, peribronchial cuffing, hilar haze; Stage 3: bilateral perihilar bat-wing alveolar opacification; correlate with BNP and clinical status",
+      "type": "string",
+      "enum": [
+        "None",
+        "Stage 1 — Upper lobe diversion (PCWP 12–18 mmHg)",
+        "Stage 2 — Interstitial oedema (PCWP 18–25 mmHg)",
+        "Stage 3 — Alveolar oedema (PCWP >25 mmHg)",
+        "Indeterminate"
+      ],
+      "default": "None"
+    },
+    "kerleyLines": {
+      "title": "Kerley Lines",
+      "description": "Presence of septal lines indicating interstitial pulmonary oedema or lymphatic engorgement",
+      "x-clinicalSignificance": "Kerley B lines indicate raised pulmonary capillary pressure with interstitial fluid accumulation in the interlobular septa; their presence upgrades the clinical urgency of managing the underlying cause",
+      "x-notes": "Kerley B: short horizontal lines at lung bases perpendicular to pleura (1–2 cm); Kerley A: longer lines radiating from hilum; Causes: cardiogenic oedema, lymphangitis carcinomatosa, viral pneumonitis, mitral stenosis",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Absent",
+          "Kerley B lines",
+          "Kerley A lines",
+          "Kerley B and A lines",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "Absent"
+      ]
+    },
+    "hilarProminence": {
+      "title": "Hilar Prominence",
+      "description": "Assessment of hilar size, density, and contour bilaterally",
+      "x-clinicalSignificance": "Hilar enlargement may reflect pulmonary arterial hypertension, lymphadenopathy, or a hilar mass; bilateral symmetric enlargement in a young patient favours sarcoidosis; unilateral enlargement raises concern for malignancy",
+      "x-notes": "Bilateral hilar enlargement: sarcoidosis, lymphoma, bilateral hilar lymphadenopathy (BHL); Unilateral: lung carcinoma, metastatic nodes, pulmonary artery aneurysm; vascular vs nodal enlargement distinguished by CT",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Enlarged right",
+        "Enlarged left",
+        "Enlarged bilateral",
+        "Dense",
+        "Indeterminate"
+      ],
+      "default": "Normal"
+    },
+    "hilarDensity": {
+      "type": "string",
+      "title": "Hilar Density",
+      "description": "Qualitative assessment of hilar opacity suggesting vascular vs soft tissue aetiology",
+      "enum": [
+        "Vascular (pulsatile",
+        "lobulated contour)",
+        "Soft tissue (lobulated, non-pulsatile)",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Distinguishing vascular from nodal hilar enlargement on CXR guides the differential and urgency; a dense lobulated hilum without vascular contour strongly favours lymphadenopathy or mass",
+      "x-notes": "Hilar overlay sign and CT pulmonary angiography distinguish vascular from nodal causes; fluoroscopy (hilar dance) may demonstrate vascular pulsatility in pulmonary arterial hypertension",
+      "x-tier": "Extended",
+      "x-trigger": "If Hilar Prominent or Abnormal"
+    },
+    "pulmonaryArterialHypertensionFeatures": {
+      "title": "Pulmonary Arterial Hypertension Features",
+      "description": "Presence of radiographic features suggesting pulmonary arterial hypertension",
+      "x-clinicalSignificance": "PAH causes right heart failure, reduced exercise tolerance, and carries significant mortality; early CXR features allow clinical suspicion to be raised before echocardiographic confirmation",
+      "x-notes": "Features: enlarged main pulmonary artery (>29 mm), bilateral hilar arterial prominence, peripheral vascular pruning, right heart enlargement; confirm with echocardiography and right heart catheterisation",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "pahFeaturesPresent": {
+      "type": "array",
+      "title": "PAH Features Present",
+      "description": "Specific radiographic features of pulmonary arterial hypertension identified",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Enlarged main pulmonary artery segment",
+          "Bilateral hilar arterial enlargement",
+          "Peripheral vascular pruning",
+          "Right ventricular enlargement",
+          "Right atrial enlargement",
+          "Increased cardiothoracic ratio"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Each additional feature increases specificity for pulmonary arterial hypertension; peripheral pruning combined with central arterial enlargement is the most specific CXR pattern for PAH",
+      "x-notes": "Main PA diameter >29 mm on CXR has moderate sensitivity for PAH; CT pulmonary angiography and right heart catheterisation (gold standard) required for confirmation and pressure measurement",
+      "x-tier": "Extended",
+      "x-trigger": "If PAH Features Present"
+    },
+    "mainPulmonaryArterySegment": {
+      "title": "Main Pulmonary Artery Segment",
+      "description": "Assessment of the main pulmonary artery segment contour on the left heart border",
+      "x-clinicalSignificance": "Prominent main PA indicates elevated pulmonary artery pressure or increased flow; concave PA segment (absent knuckle) suggests reduced pulmonary blood flow as in Fallot tetralogy or pulmonary atresia",
+      "x-notes": "Prominent PA: PAH, left-to-right shunt (ASD, VSD), post-stenotic dilatation in pulmonary stenosis; Aneurysmal: PAH, connective tissue disease, chronic PE; Concave: tetralogy of Fallot",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Prominent",
+        "Aneurysmal",
+        "Concave (absent)",
+        "Indeterminate"
+      ],
+      "default": "Normal"
+    },
+    "peripheralVascularPruning": {
+      "title": "Peripheral Vascular Pruning",
+      "description": "Abrupt reduction in peripheral pulmonary vascular calibre beyond the central vessels",
+      "x-clinicalSignificance": "Peripheral pruning reflects obliteration of small pulmonary arterioles in PAH or chronic thromboembolic disease; its presence with central arterial enlargement is the hallmark CXR pattern of established PAH",
+      "x-notes": "Peripheral pruning in chronic thromboembolic pulmonary hypertension (CTEPH) may be asymmetric; correlate with CT pulmonary angiography for vascular occlusion assessment",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "pulmonaryOligaemia": {
+      "title": "Pulmonary Oligaemia",
+      "description": "Focal or generalised reduction in pulmonary vascular markings suggesting reduced perfusion",
+      "x-clinicalSignificance": "Focal oligaemia (Westermark sign) in the clinical context of pleuritic chest pain and dyspnoea raises concern for pulmonary embolism; unilateral oligaemia suggests large vessel obstruction or Swyer-James syndrome",
+      "x-notes": "Westermark sign: focal hyperlucency with vessel cut-off distal to PE; Swyer-James: unilateral hyperlucent lung with air trapping; both require CT pulmonary angiography for confirmation",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Focal",
+        "Unilateral",
+        "Bilateral",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "westermarkSign": {
+      "title": "Westermark Sign",
+      "description": "Focal hyperlucency with apparent vascular cut-off suggestive of pulmonary embolism",
+      "x-clinicalSignificance": "Westermark sign is a specific but insensitive CXR sign of pulmonary embolism; its presence in the correct clinical context should prompt urgent CT pulmonary angiography regardless of other CXR findings",
+      "x-notes": "Sensitivity of Westermark sign for PE is only 2–7% but specificity is high; Hampton hump (pleural-based wedge opacity) and Fleischner sign (enlarged central PA) are associated signs",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present right",
+        "Present left",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "hamptonHump": {
+      "title": "Hampton Hump",
+      "description": "Pleural-based wedge-shaped opacity at the lung periphery suggesting pulmonary infarction",
+      "x-clinicalSignificance": "Hampton hump represents pulmonary infarction from embolic occlusion; its identification should prompt urgent PE workup; infarction implies complete vascular obstruction with insufficient collateral supply",
+      "x-notes": "Hampton hump: flat base against pleura, convex apex toward hilum; distinguish from consolidation (air bronchograms absent in infarction); subpleural consolidation from pneumonia or contusion may mimic",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present right",
+        "Present left",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "peribronchialCuffing": {
+      "title": "Peribronchial Cuffing",
+      "description": "Presence of bronchial wall thickening visible as ring shadows or tram-track lines due to peribronchial oedema",
+      "x-clinicalSignificance": "Peribronchial cuffing indicates interstitial pulmonary oedema with fluid accumulation around the bronchial walls; it is an early sign of raised pulmonary capillary pressure and correlates with Stage 2 venous hypertension",
+      "x-notes": "Peribronchial cuffing: cardiogenic oedema, viral bronchitis, asthma; end-on bronchi appear as ring shadows; compare with prior to assess progression or resolution",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "pulmonaryOedemaPattern": {
+      "title": "Pulmonary Oedema Pattern",
+      "description": "Distribution pattern of pulmonary oedema if present",
+      "x-clinicalSignificance": "Distribution of oedema guides aetiology: central bat-wing pattern is classic for cardiogenic oedema; unilateral or asymmetric oedema suggests non-cardiogenic causes or positional/reperfusion oedema",
+      "x-notes": "Unilateral oedema: re-expansion oedema, aspiration (right-sided in supine), contralateral lung pathology; Asymmetric: ARDS, neurogenic oedema; Central bat-wing: cardiogenic; always correlate with cardiac size and effusions",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Central (bat-wing",
+        "perihilar)",
+        "Diffuse bilateral",
+        "Unilateral",
+        "Asymmetric",
+        "Dependent",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "azygosVeinWidth": {
+      "title": "Azygos Vein Width",
+      "description": "Assessment of the azygos vein diameter at the right tracheobronchial angle",
+      "type": "string",
+      "enum": [
+        "Normal (<10 mm erect)",
+        "Enlarged (≥10 mm erect",
+        "≥15 mm supine)",
+        "Not assessable"
+      ],
+      "default": "Normal (<10 mm erect)"
+    },
+    "vascularCalcification": {
+      "title": "Vascular Calcification",
+      "description": "Presence of calcification within pulmonary or hilar vessels",
+      "x-clinicalSignificance": "Pulmonary artery calcification indicates longstanding severe pulmonary arterial hypertension or chronic thromboembolic disease; it is an irreversible marker of end-stage pulmonary vascular remodelling",
+      "x-notes": "PA calcification is rare and implies very longstanding PAH or Eisenmenger syndrome; distinguish from calcified lymph nodes (punctate, irregular) and aortic calcification (curvilinear, left-sided)",
+      "type": "string",
+      "enum": [
+        "Absent",
+        "Pulmonary artery calcification",
+        "Hilar vascular calcification",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "description": "Overall radiologist confidence in pulmonary vascular assessment given image quality and patient factors",
+      "x-clinicalSignificance": "Vascular assessment is highly dependent on image quality, patient position, and respiratory effort; explicitly stating low confidence directs the clinician toward echocardiography or CT for definitive haemodynamic assessment",
+      "x-notes": "Supine AP films, low lung volumes, obesity, and bilateral consolidation all significantly impair vascular assessability; state limitation and recommend erect PA CXR or echocardiography where appropriate",
+      "type": "string",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident"
+    }
+  },
+  "required": [
+    "vascularMarkingsOverall",
+    "vascularDistribution"
+  ]
+}

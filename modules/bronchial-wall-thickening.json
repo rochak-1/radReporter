@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "bronchial-wall-thickening",
+  "title": "Bronchial Wall Thickening",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of visible peribronchial cuffing or bronchial wall prominence",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Bronchial wall thickening indicates airway inflammation or infection; correlates with acute exacerbations and severity of lower respiratory illness",
+      "x-notes": "Asthma, acute bronchitis, bronchiectasis, pulmonary oedema (peribronchial cuffing); may be subtle on CXR",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Right/Left/Bilateral",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "x-tier": "Module",
+      "x-trigger": "If not absent"
+    },
+    "distribution": {
+      "type": "string",
+      "title": "Distribution",
+      "description": "Anatomical distribution of bronchial wall thickening if present",
+      "enum": [
+        "Central",
+        "Peripheral",
+        "Diffuse",
+        "Focal"
+      ],
+      "default": "Diffuse",
+      "x-clinicalSignificance": "Distribution guides aetiology: central thickening favours large airway disease; diffuse pattern favours systemic or infectious cause",
+      "x-notes": "Central: endobronchial tumour, mucoid impaction; Diffuse: asthma, viral bronchitis, pulmonary oedema",
+      "x-tier": "Module",
+      "x-trigger": "If Bronchial Wall Thickening Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

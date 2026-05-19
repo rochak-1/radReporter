@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "hyperinflation",
+  "title": "Hyperinflation",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Evidence of air trapping based on lung volume assessment and diaphragm morphology",
+      "enum": [
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Hyperinflation reflects obstructive physiology; flattened diaphragms and increased AP diameter indicate significant air trapping",
+      "x-notes": "COPD, asthma, bronchiolitis (paediatric), bilateral foreign body; correlate with clinical spirometry",
+      "x-tier": "Module"
+    },
+    "features": {
+      "type": "array",
+      "title": "Features",
+      "description": "Specific radiographic features supporting hyperinflation",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Flattened diaphragms",
+          "Increased retrosternal airspace",
+          "Barrel chest",
+          "Hyperlucent lungs",
+          "Widely spaced ribs"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Identifies the specific CXR features that confirm and characterise the degree of obstructive lung disease",
+      "x-notes": "Flattened diaphragms most reliable sign; retrosternal airspace best assessed on lateral CXR",
+      "x-tier": "Module",
+      "x-trigger": "If Hyperinflation Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "atelectasis",
+  "title": "Atelectasis",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Is atelectasis present?",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent"
+    },
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "description": "Pattern of atelectasis",
+      "enum": [
+        "Subsegmental",
+        "Segmental",
+        "Lobar",
+        "Complete lung"
+      ],
+      "default": "Subsegmental"
+    },
+    "side": {
+      "type": "string",
+      "title": "Side",
+      "description": "Which side is affected",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "Right"
+    },
+    "lobe": {
+      "type": "string",
+      "title": "Lobe",
+      "description": "Lobe involved",
+      "enum": [
+        "Upper lobe",
+        "Middle lobe",
+        "Lower lobe",
+        "Lingula",
+        "Multiple"
+      ],
+      "default": "Lower lobe"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": "There is (@@type type of ) (@@side sside ) (@@lobe zonessss ) collapse."
+}

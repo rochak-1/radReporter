@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pulmonary-oedema",
+  "title": "Pulmonary Oedema",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of radiographic features consistent with pulmonary oedema",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pulmonary oedema indicates elevated pulmonary capillary pressure or increased alveolar permeability; recognition and staging on CXR guides immediate haemodynamic management and directs aetiology workup",
+      "x-notes": "Cardiogenic oedema: bilateral perihilar, with cardiomegaly and effusions; Non-cardiogenic (ARDS): bilateral diffuse, normal cardiac size, no effusions; always correlate with cardiac size, effusions, and vascular distribution",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Laterality",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "x-tier": "Module"
+    },
+    "pattern": {
+      "type": "string",
+      "title": "Pattern",
+      "description": "Distribution pattern of pulmonary oedema",
+      "enum": [
+        "Central bat-wing",
+        "Bilateral diffuse",
+        "Unilateral",
+        "Asymmetric",
+        "Dependent",
+        "Indeterminate"
+      ],
+      "default": "Central bat-wing",
+      "x-clinicalSignificance": "Pattern guides aetiology; central bat-wing strongly favours cardiogenic oedema; asymmetric or unilateral oedema suggests re-expansion oedema, aspiration, or contralateral lung pathology limiting oedema distribution",
+      "x-notes": "Unilateral: re-expansion oedema (post-drainage), aspiration (right-sided in supine), neurogenic (contralateral to brain injury); Asymmetric: ARDS, contralateral obstruction; Bat-wing: cardiogenic, uraemic, neurogenic",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "severity": {
+      "type": "string",
+      "title": "Severity",
+      "description": "Severity of pulmonary oedema based on extent of opacification",
+      "enum": [
+        "Mild (vascular redistribution only)",
+        "Moderate (interstitial oedema, Kerley lines)",
+        "Severe (alveolar oedema, confluent opacification)"
+      ],
+      "default": "Mild",
+      "x-clinicalSignificance": "Severity staging correlates with pulmonary capillary wedge pressure and guides urgency of diuresis, ventilatory support, and haemodynamic intervention; alveolar oedema is a medical emergency",
+      "x-notes": "Mild (PCWP 12–18 mmHg): upper lobe diversion; Moderate (18–25 mmHg): Kerley B lines, peribronchial cuffing, hilar haze; Severe (>25 mmHg): bilateral alveolar opacification, bat-wing; correlate with BNP",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "aetiology": {
+      "type": "string",
+      "title": "Aetiology",
+      "description": "Most likely aetiology of pulmonary oedema",
+      "enum": [
+        "Cardiogenic",
+        "ARDS (non-cardiogenic)",
+        "Neurogenic",
+        "Re-expansion",
+        "Aspiration",
+        "Drug-induced",
+        "High altitude",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Aetiology determines management; cardiogenic oedema requires diuresis and haemodynamic optimisation; ARDS requires lung-protective ventilation; re-expansion oedema is managed supportively",
+      "x-notes": "Cardiogenic: cardiomegaly, effusions, upper lobe diversion; ARDS: normal cardiac size, no effusions, bilateral diffuse, following precipitant; Neurogenic: following head injury or seizure, often asymmetric",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

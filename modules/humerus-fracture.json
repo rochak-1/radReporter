@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "humerus-fracture",
+  "title": "Humerus Fracture",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "title": "Fracture Presence",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent"
+    },
+    "laterality": {
+      "title": "Laterality",
+      "type": "string",
+      "enum": ["Right", "Left", "Bilateral", "Indeterminate"],
+      "default": "Indeterminate"
+    },
+    "fractureType": {
+      "title": "Fracture Type",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Undisplaced", "Displaced", "Multiple", "Comminuted"]
+      }
+    },
+    "location": {
+      "title": "Fracture Location",
+      "description": "Segment of the scapula involved",
+      "type": "string",
+      "enum": ["Proximal", "Middle", "Distal", "Indeterminate"],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Location determines management: middle third often managed conservatively; lateral third may require surgical fixation; medial third requires vascular exclusion",
+      "x-notes": "Medial clavicle fracture in young patients may actually represent physeal injury (growth plate closes last at ~25 years); CT recommended"
+    },
+    "acuity": {
+      "title": "Fracture Acuity",
+      "description": "Age of clavicular fracture based on radiographic features",
+      "type": "string",
+      "enum": ["Acute", "Healing", "Chronic", "Indeterminate"],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Determines whether injury is new or pre-existing; important for medicolegal documentation and clinical management decisions",
+      "x-notes": "Callus formation at 2-4 weeks; healed fracture may show residual deformity or exuberant callus mimicking a mass"
+    }
+  },
+  "required": ["presence", "laterality"]
+}

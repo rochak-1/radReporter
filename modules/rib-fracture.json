@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "rib-fracture",
+  "title": "Rib Fracture",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "title": "Fracture Presence",
+      "description": "Presence of one or more rib fractures identified on CXR",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "Rib fractures cause pain-mediated splinting, atelectasis, and pneumonia; multiple fractures or flail segment carry risk of respiratory failure and haemothorax",
+      "x-notes": "Anterior fractures are more easily seen on CXR than posterior; oblique or healing fractures may be occult; CT rib series is gold standard"
+    },
+    "laterality": {
+      "title": "Fracture Laterality",
+      "description": "Side(s) on which rib fractures are identified",
+      "type": "string",
+      "enum": ["Right", "Left", "Bilateral", "Indeterminate"],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Bilateral rib fractures indicate high-energy trauma; left-sided fractures raise concern for splenic and aortic injury; right-sided fractures for hepatic and pulmonary laceration",
+      "x-notes": "Bilateral posterior fractures in a child without adequate trauma history must raise suspicion for non-accidental injury"
+    },
+    "location": {
+      "title": "Fracture Location",
+      "description": "Anatomical position of rib fractures along the rib arc",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Anterior", "Lateral", "Posterior", "Postero-lateral", "Multiple locations"]
+      },
+      "x-clinicalSignificance": "Posterior fractures suggest direct high-energy impact or non-accidental injury; lateral fractures are typical of blunt lateral chest trauma; anterior fractures may occur with CPR",
+      "x-notes": "CPR-related fractures are typically bilateral anterior; posterior fractures in infants are highly specific for non-accidental injury"
+    },
+    "level": {
+      "title": "Rib Level",
+      "description": "Rib levels involved by fracture",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+      },
+      "x-clinicalSignificance": "Upper rib (1-3) fractures imply significant force and are associated with brachial plexus injury, subclavian vessel damage, and aortic injury; lower rib fractures risk solid organ injury",
+      "x-notes": "First rib fracture alone warrants CT angiography to exclude vascular injury; lower rib fractures (10-12) associated with splenic, hepatic, and renal lacerations"
+    },
+    "flailChest": {
+      "title": "Flail Chest",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent"
+    },
+    "acuity": {
+      "title": "Fracture Acuity",
+      "description": "Radiographic assessment of fracture age based on cortical and callus appearance",
+      "type": "string",
+      "enum": ["Acute", "Subacute", "Chronic", "Mixed acuity", "Indeterminate"],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Mixed acuity fractures in the absence of documented repeated trauma suggest non-accidental injury; chronic fractures indicate recurrent trauma or metabolic bone fragility",
+      "x-notes": "Callus appears 2-4 weeks post-injury; mixed acute and healing fractures in a child are a safeguarding red flag requiring immediate clinical escalation"
+    },
+    "complications": {
+      "title": "Associated Complications",
+      "description": "Immediate complications identified in association with rib fractures",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["None", "Pneumothorax", "Haemothorax", "Pulmonary contusion", "Surgical emphysema", "Flail chest"]
+      },
+      "x-clinicalSignificance": "Identification of associated complications determines immediate management; haemopneumothorax and flail chest are life-threatening and require urgent intervention",
+      "x-notes": "Pulmonary contusion may not be apparent on initial CXR and evolves over 24-48 hours; repeat imaging or CT is essential in significant chest trauma"
+    }
+  },
+  "required": ["presence", "laterality"]
+}

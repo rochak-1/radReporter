@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "interstitial-pattern",
+  "title": "Interstitial Pattern",
+  "parentSection": "lungs",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a diffuse interstitial pattern affecting the lung parenchyma",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Interstitial patterns indicate disease of the lung interstitium; distribution, pattern type, and acuity narrow the extensive differential; acute bilateral interstitial change in a dyspnoeic patient is a medical emergency",
+      "x-notes": "Interstitial patterns on CXR are subclassified as reticular, nodular, reticulonodular, or linear; CT is essential for definitive characterisation of interstitial lung disease",
+      "x-tier": "Module"
+    },
+    "patternType": {
+      "type": "string",
+      "title": "Pattern Type",
+      "description": "Predominant type of interstitial pattern identified",
+      "enum": [
+        "Reticular",
+        "Nodular",
+        "Reticulonodular",
+        "Linear (septal lines)",
+        "Honeycombing",
+        "Ground-glass (if assessable)",
+        "Miliary"
+      ],
+      "default": "Reticular",
+      "x-clinicalSignificance": "Pattern type significantly narrows the differential; honeycombing indicates end-stage fibrosis; miliary nodules indicate haematogenous dissemination; septal lines indicate interstitial oedema or lymphangitis",
+      "x-notes": "Reticular: UIP/IPF, asbestosis, scleroderma; Nodular: sarcoidosis, silicosis, metastases; Honeycombing: UIP/IPF (subpleural, basal); Miliary: TB, metastases, sarcoidosis; Septal lines: oedema, lymphangitis carcinomatosa",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "distribution": {
+      "type": "array",
+      "title": "Distribution",
+      "description": "Anatomical distribution of the interstitial pattern",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Upper zone",
+          "Mid zone",
+          "Lower zone",
+          "Perihilar",
+          "Peripheral",
+          "Diffuse",
+          "Basal predominant",
+          "Upper predominant"
+        ]
+      },
+      "default": [
+        "Diffuse"
+      ],
+      "x-clinicalSignificance": "Distribution is the most diagnostically useful feature of interstitial lung disease on CXR; basal subpleural distribution favours UIP/IPF; upper zone favours sarcoidosis, silicosis, hypersensitivity pneumonitis (chronic)",
+      "x-notes": "Upper zone: sarcoidosis (mid-upper), silicosis, HP (chronic), TB, ankylosing spondylitis; Basal: UIP/IPF, asbestosis, scleroderma, drug toxicity; Perihilar: sarcoidosis, lymphangitis carcinomatosa, pulmonary oedema",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "acuity": {
+      "type": "string",
+      "title": "Acuity",
+      "description": "Temporal acuity of the interstitial pattern based on clinical context and prior imaging",
+      "enum": [
+        "Acute",
+        "Subacute",
+        "Chronic",
+        "Progressive",
+        "Stable",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Acuity determines urgency; acute bilateral interstitial opacification in an immunocompromised patient suggests PCP or viral pneumonitis; chronic progressive basal reticular pattern suggests UIP/IPF",
+      "x-notes": "Acute: pulmonary oedema, PCP, viral pneumonitis, hypersensitivity pneumonitis (acute); Subacute: organising pneumonia, drug toxicity, subacute HP; Chronic: UIP/IPF, sarcoidosis, asbestosis, silicosis",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "aetiologyCategory": {
+      "type": "string",
+      "title": "Aetiology Category",
+      "description": "Most likely aetiology category based on pattern, distribution, and clinical context",
+      "enum": [
+        "Idiopathic pulmonary fibrosis (UIP)",
+        "Sarcoidosis",
+        "Hypersensitivity pneumonitis",
+        "Pneumoconiosis",
+        "Drug toxicity",
+        "Connective tissue disease",
+        "Lymphangitis carcinomatosa",
+        "Pulmonary oedema",
+        "Infection",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Aetiology categorisation on CXR is limited but guides urgent management decisions; lymphangitis carcinomatosa requires oncological referral; pulmonary oedema requires immediate haemodynamic management; CT-HRCT is required for definitive ILD diagnosis",
+      "x-notes": "HRCT is mandatory for all suspected ILD; multidisciplinary ILD team review (radiologist, respiratory physician, pathologist) is required for definitive diagnosis and treatment planning",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pleural-mass",
+  "title": "Pleural Mass",
+  "parentSection": "pleura",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a discrete pleural-based mass or focal pleural lesion on CXR",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "A pleural mass may represent primary pleural tumour (mesothelioma, solitary fibrous tumour) or pleural metastasis; requires CT and tissue sampling for definitive characterisation",
+      "x-notes": "Pleural mass forms obtuse angle with chest wall distinguishing it from pulmonary lesion (acute angle); solitary fibrous tumour may be benign or malignant; mesothelioma presents with diffuse pleural thickening rather than discrete mass",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pleural mass",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral pleural masses strongly favour metastatic pleural carcinomatosis or lymphoma; unilateral mass with asbestos exposure history raises concern for mesothelioma",
+      "x-notes": "Mesothelioma: almost always unilateral; Metastases: may be bilateral; Solitary fibrous tumour: typically unilateral, may be pedunculated and change position",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "sizeInMm": {
+      "type": "string",
+      "title": "Size ( in mm)",
+      "description": "Size ( in mm)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "margins": {
+      "type": "string",
+      "title": "Margins",
+      "description": "Contour of the pleural mass border",
+      "enum": [
+        "Well-defined",
+        "Lobulated",
+        "Irregular",
+        "Speculated",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Well-defined lobulated pleural mass with obtuse chest wall angle and no rib destruction may represent solitary fibrous tumour; irregular or spiculated margins with rib destruction indicate aggressive malignancy",
+      "x-notes": "Solitary fibrous tumour: well-defined, homogeneous, may be very large; Mesothelioma: irregular, lobulated, diffuse encasement; Rib destruction adjacent to pleural mass strongly favours malignancy",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedRibDestruction": {
+      "type": "string",
+      "title": "Associated Rib Destruction",
+      "description": "Presence of rib destruction adjacent to or underlying the pleural mass",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Rib destruction confirms aggressive malignant pleural or chest wall invasion requiring urgent staging CT and multidisciplinary team review; excludes benign aetiology",
+      "x-notes": "Rib destruction with pleural mass: mesothelioma, metastatic carcinoma, chest wall sarcoma, lymphoma; lytic rib lesion with soft tissue mass and pleural involvement: CT-guided biopsy required",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

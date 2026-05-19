@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pleural-calcification",
+  "title": "Pleural Calcification",
+  "parentSection": "pleura",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of calcification within the pleural space distinct from pleural thickening",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Isolated pleural calcification without thickening may represent old asbestos plaques; bilateral diaphragmatic pleural calcification has medicolegal significance for asbestos compensation claims",
+      "x-notes": "Asbestos plaques typically spare the costophrenic angles and apices; calcification appearing en face produces holly leaf pattern; CT is required for definitive plaque characterisation and compensation reporting",
+      "x-tier": "Module"
+    },
+    "distribution": {
+      "type": "array",
+      "title": "Distribution",
+      "description": "Location of pleural calcification",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Diaphragmatic",
+          "Lateral chest wall",
+          "Apical",
+          "Diffuse",
+          "Bilateral symmetric",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "Indeterminate"
+      ],
+      "x-clinicalSignificance": "Bilateral diaphragmatic and lateral chest wall calcification is the classic distribution of asbestos-related pleural plaques; apical calcification favours prior TB or haemothorax",
+      "x-notes": "Asbestos plaques: bilateral, diaphragmatic, lateral; spare costophrenic angles and apices; Prior empyema/haemothorax: unilateral, sheet-like; Prior TB: apical, unilateral or bilateral",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

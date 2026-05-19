@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "endobronchial-lesion-obstruction",
+  "title": "Endobronchial Lesion / Obstruction",
+  "parentSection": "airway",
+  "type": "object",
+  "properties": {
+    "endobronchialLesionObstruction": {
+      "type": "string",
+      "title": "Endobronchial Lesion / Obstruction",
+      "description": "Indirect evidence of central airway obstruction including lobar collapse, obstructive pneumonia, or unilateral hyperinflation",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Central airway obstruction is a high-acuity finding requiring urgent bronchoscopic evaluation; missed diagnosis carries significant mortality",
+      "x-notes": "Foreign body (especially paediatric), endobronchial carcinoma, carcinoid tumour, mucoid impaction; CT and bronchoscopy required",
+      "x-tier": "Module"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "Location of  finding",
+      "enum": [
+        "Right upper lobe",
+        "Right middle lobe",
+        "Right lower lobe",
+        "Left upper lobe",
+        "Lingula",
+        "Left lower lobe",
+        "Central",
+        "Bilateral"
+      ],
+      "x-tier": "Module"
+    },
+    "obstructivePattern": {
+      "type": "string",
+      "title": "Obstructive Pattern",
+      "description": "Radiographic consequence of endobronchial obstruction",
+      "enum": [
+        "Lobar collapse",
+        "Obstructive pneumonia",
+        "Post-obstructive consolidation",
+        "Unilateral hyperlucency",
+        "Not applicable"
+      ],
+      "default": "Not applicable",
+      "x-clinicalSignificance": "Pattern of obstruction determines urgency and interventional approach; collapse with volume loss is a direct surgical/bronchoscopic indication",
+      "x-notes": "Right middle lobe collapse may be subtle; unilateral hyperlucency in a child mandates foreign body exclusion",
+      "x-tier": "Module",
+      "x-trigger": "If Endobronchial Lesion Present"
+    }
+  },
+  "required": [
+    "endobronchialLesionObstruction",
+    "location"
+  ],
+  "reportTemplate": ""
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Heart & Mediastinum",
+  "type": "object",
+  "properties": {
+    "cardiothoracicRatio": {
+      "type": "string",
+      "title": "Cardiothoracic Ratio",
+      "description": "Estimated CTR on PA projection",
+      "enum": [
+        "Normal (<0.5)",
+        "Mildly enlarged (0.5-0.55)",
+        "Moderately enlarged (0.55-0.6)",
+        "Severely enlarged (>0.6)"
+      ],
+      "default": "Normal (<0.5)"
+    },
+    "cardiacSilhouette": {
+      "type": "string",
+      "title": "Cardiac Silhouette",
+      "description": "Overall shape and borders of cardiac silhouette",
+      "enum": [
+        "Normal",
+        "Abnormal contour",
+        "Obscured"
+      ],
+      "default": "Normal"
+    },
+    "mediastinum": {
+      "type": "string",
+      "title": "Mediastinum",
+      "description": "Width and contour of the mediastinum",
+      "enum": [
+        "Normal",
+        "Widened",
+        "Shifted left",
+        "Shifted right"
+      ],
+      "default": "Normal"
+    }
+  },
+  "required": [
+    "cardiothoracicRatio",
+    "cardiacSilhouette",
+    "mediastinum"
+  ]
+}

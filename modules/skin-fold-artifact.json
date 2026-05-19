@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "skin-fold-artifact",
+  "title": "Skin fold (artifact)",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Linear/curvilinear interface density projected over the lung, caused by a redundant skin fold trapped against the cassette/detector during image acquisition",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Critical to identify: primary mimic of pneumothorax; incorrect identification leads to emergency intervention on a normal patient",
+      "x-notes": "Most important mimic: pneumothorax. Secondary mimics: pleural effusion line, pleural thickening, rib edge",
+      "x-tier": "Module"
+    },
+    "confidenceArtifactVsPneumothorax": {
+      "type": "string",
+      "title": "Confidence (artifact vs pneumothorax)",
+      "description": "Reporter's certainty that the linear density represents a skin fold rather than a pleural edge",
+      "enum": [
+        "Definite",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident artifact",
+      "x-clinicalSignificance": "This single field governs patient safety; an indeterminate skin fold in a ventilated patient mandates immediate escalation",
+      "x-notes": "In ICU/supine films, skin fold vs pneumothorax distinction is particularly challenging — lower threshold for CT",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of the chest on which the skin fold is projected",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Unilateral finding increases suspicion; bilateral skin folds are more readily recognised as artifact",
+      "x-notes": "—",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "orientation": {
+      "type": "string",
+      "title": "Orientation",
+      "description": "Direction of the linear interface",
+      "enum": [
+        "Oblique",
+        "Diagonal",
+        "Vertical",
+        "Horizontal",
+        "Curvilinear"
+      ],
+      "default": "Oblique / diagonal",
+      "x-clinicalSignificance": "Oblique orientation not following expected pleural anatomy favours skin fold; parallel-to-chest-wall favours pleural edge",
+      "x-notes": "A true visceral pleural edge in pneumothorax parallels the chest wall and runs in a predictable arc; skin folds often cut across expected anatomy at atypical angles",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "interfaceCharacteristics": {
+      "type": "string",
+      "title": "Interface characteristics",
+      "description": "Nature of the density gradient at the linear interface",
+      "enum": [
+        "Gradual fade (soft tissue)",
+        "outer side denser",
+        "Sharp lucent line",
+        "Cannot assess"
+      ],
+      "default": "Gradual fade",
+      "x-clinicalSignificance": "The definitive discriminating feature: skin fold has density on BOTH sides of the line; pneumothorax has an avascular zone beyond the visceral pleural edge",
+      "x-notes": "Lung vessels visible beyond the line = skin fold (vessels cannot exist in a pneumothorax). Absence of vessels beyond line strongly favours pneumothorax",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "lungVesselsVisibleBeyondTheLine": {
+      "type": "string",
+      "title": "Lung vessels visible beyond the line",
+      "description": "Whether pulmonary vasculature is identifiable peripheral to the linear density",
+      "enum": [
+        "Yes — vessels present (supports artifact)No — avascular zone (supports pneumothorax)Indeterminate"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Single most useful CXR sign to discriminate skin fold from pneumothorax; drives clinical urgency",
+      "x-notes": "Deep sulcus sign on supine film may be the only pneumothorax sign; do not rely on apical location alone",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "extrapulmonaryExtension": {
+      "type": "string",
+      "title": "Extrapulmonary extension",
+      "description": "Whether the linear density extends beyond the confines of the expected pleural boundary or outside the lung field",
+      "enum": [
+        "Extends beyond lung edge (artifact)",
+        "Confined within lung boundary",
+        "Cannot determine"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Extension beyond the chest wall edge is virtually diagnostic of skin fold — a pleural line cannot extend outside the thorax",
+      "x-notes": "This is the pathognomonic feature of skin fold artifact when present; its absence does not exclude artifact",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "clinicalRecommendation": {
+      "type": "string",
+      "title": "Clinical recommendation",
+      "description": "Action triggered by finding",
+      "enum": [
+        "No action",
+        "Repeat CXR",
+        "Correlate with clinical status",
+        "Urgent CT"
+      ],
+      "default": "No action",
+      "x-clinicalSignificance": "In ventilated or post-procedural patients, even probable artifact warrants clinical review given consequences of missed tension pneumothorax",
+      "x-notes": "Always report skin fold explicitly to prevent future interpreters from being misled on serial films",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

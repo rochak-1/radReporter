@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "diaphragmatic-hernia",
+  "title": "Diaphragmatic Hernia",
+  "parentSection": "diaphragm",
+  "type": "object",
+  "properties": {
+    "presenece": {
+      "type": "string",
+      "title": "Presenece",
+      "description": "Presence of abdominal contents herniated through a diaphragmatic defect into the thorax",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Diaphragmatic hernia causes mass effect on ipsilateral lung, mediastinal shift, and risk of bowel strangulation; traumatic hernias carry high mortality if missed",
+      "x-notes": "Bochdalek (posterior, left > right, congenital); Morgagni (anterior, right-sided); traumatic (any location post injury); hiatus hernia (central, retrocardiac)",
+      "x-tier": "Module"
+    },
+    "herniaType": {
+      "type": "string",
+      "title": "Hernia Type",
+      "description": "Anatomical classification of the diaphragmatic hernia if present",
+      "enum": [
+        "Hiatus hernia",
+        "Bochdalek hernia",
+        "Morgagni hernia",
+        "Traumatic",
+        "Indeterminate"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Hernia type determines urgency and surgical approach; traumatic hernias require emergent repair; Morgagni and Bochdalek may be incidental",
+      "x-notes": "Hiatus hernia most common; retrocardiac air-fluid level is classic; confirm bowel vs fat content with CT",
+      "x-tier": "Module",
+      "x-trigger": "If Hernia Present"
+    },
+    "herniaContents": {
+      "type": "array",
+      "title": "Hernia Contents",
+      "description": "Radiographically visible contents within the hernial sac",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Gastric bubble",
+          "Bowel loops",
+          "Fat density",
+          "Air-fluid level",
+          "Indeterminate"
+        ]
+      },
+      "default": [
+        "—"
+      ],
+      "x-clinicalSignificance": "Identification of herniated bowel versus fat alters urgency; bowel-containing hernias risk obstruction and strangulation requiring urgent surgical referral",
+      "x-notes": "Bowel gas pattern within the thorax is diagnostic; fat-containing hernias (Morgagni) may mimic cardiophrenic mass on CXR; CT for definitive characterisation",
+      "x-tier": "Module",
+      "x-trigger": "If Hernia Present"
+    }
+  },
+  "required": [
+    "presenece"
+  ]
+}

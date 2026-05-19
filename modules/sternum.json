@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "sternum",
+  "title": "Sternum Findings",
+  "parentSection": "bones",
+  "type": "object",
+  "properties": {
+    "wireAssessment": {
+      "title": "Sternal Wire Assessment",
+      "description": "Integrity and alignment of sternal wires following median sternotomy",
+      "type": "string",
+      "enum": ["Intact and aligned", "Broken wire(s)", "Displaced wire(s)", "Widely spaced wires", "Not present"],
+      "default": "Not present",
+      "x-clinicalSignificance": "Broken or widely spaced sternal wires indicate sternal dehiscence, a serious post-operative complication requiring urgent surgical review and risk of mediastinitis",
+      "x-notes": "Count number of wires and compare to prior; asymmetric spacing or overriding wire ends suggest dehiscence; correlate with clinical signs of instability or wound infection"
+    },
+    "lesion": {
+      "title": "Non-traumatic Lesion",
+      "description": "Presence of a lytic, sclerotic, or destructive sternal lesion",
+      "type": "string",
+      "enum": ["Present", "Absent", "Indeterminate"],
+      "default": "Absent",
+      "x-clinicalSignificance": "Sternal destruction in a patient with known malignancy indicates skeletal metastasis; primary sternal tumours are rare but include chondrosarcoma and plasmacytoma",
+      "x-notes": "Sternal metastases: breast, lung, renal; plasmacytoma may cause expansile lytic lesion; chondrosarcoma is most common primary sternal malignancy"
+    }
+  },
+  "required": ["wireAssessment"]
+}

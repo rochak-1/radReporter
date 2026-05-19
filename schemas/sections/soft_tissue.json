@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Soft Tissue",
+  "type": "object",
+  "properties": {
+    "softTissueStatus": {
+      "title": "Soft Tissue Status",
+      "description": "Assesment of Soft Tissues",
+      "type": "string",
+      "enum": [
+        "Normal",
+        "Abnormal"
+      ],
+      "default": "Normal"
+    }
+  },
+  "required": [
+    "softTissueStatus"
+  ]
+}

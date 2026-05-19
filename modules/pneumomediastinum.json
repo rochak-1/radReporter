@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pneumomediastinum",
+  "title": "Pneumomediastinum",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of free air within the mediastinal soft tissues",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pneumomediastinum indicates airway or oesophageal breach, alveolar barotrauma, or dissection of air from neck or abdomen; oesophageal perforation is a surgical emergency requiring immediate intervention",
+      "x-notes": "Air outlining mediastinal structures: continuous diaphragm sign, air around aortic knuckle, subcutaneous emphysema tracking into neck; causes: Boerhaave, intubation trauma, severe asthma, barotrauma (Macklin effect), spontaneous",
+      "x-tier": "Module"
+    },
+    "extent": {
+      "type": "string",
+      "title": "Extent",
+      "description": "Extent of pneumomediastinal air on CXR",
+      "enum": [
+        "Localised (mediastinum only)",
+        "Extensive (tracking into neck)",
+        "With subcutaneous emphysema",
+        "With pneumothorax",
+        "Indeterminate"
+      ],
+      "default": "Localised",
+      "x-clinicalSignificance": "Extensive pneumomediastinum with cervical emphysema tracking suggests tracheal or oesophageal injury; concurrent pneumothorax indicates significant barotrauma or pleural breach requiring chest drain",
+      "x-notes": "Tension pneumomediastinum (rare): compresses cardiac chambers causing haemodynamic compromise; requires urgent needle decompression; Boerhaave: pneumomediastinum + left effusion + history of vomiting = surgical emergency",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "aetiologyCategory": {
+      "type": "string",
+      "title": "Aetiology Category",
+      "description": "Most likely aetiology of pneumomediastinum based on clinical and radiographic context",
+      "enum": [
+        "Spontaneous",
+        "Barotrauma (Macklin effect)",
+        "Oesophageal perforation (Boerhaave)",
+        "Intubation",
+        "Tracheobronchial injury",
+        "Post-surgical",
+        "Dissection from neck",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Aetiology determines urgency; Boerhaave syndrome requires emergency surgical or endoscopic intervention; barotrauma in a ventilated patient requires ventilator strategy optimisation; spontaneous pneumomediastinum is usually self-limiting",
+      "x-notes": "Spontaneous pneumomediastinum: young tall males, Valsalva manoeuvre (Hamman syndrome); Boerhaave: left pleural effusion, mediastinal air, history of vomiting; Macklin: diffuse alveolar disease + mediastinal air in ventilated patient",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ]
+}

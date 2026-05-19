@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "superior-vena-cava",
+  "title": "Superior Vena Cava",
+  "parentSection": "mediastinum",
+  "type": "object",
+  "properties": {
+    "svcAbnormality": {
+      "type": "string",
+      "title": "SVC Abnormality",
+      "description": "Presence of abnormality of the superior vena cava or right paratracheal region suggesting SVC pathology",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "SVC syndrome causes facial oedema, arm swelling, and venous distension; CXR may show right paratracheal widening or superior mediastinal mass; requires urgent CT venography and oncological assessment",
+      "x-notes": "SVC obstruction: malignant (lung carcinoma, lymphoma most common) or benign (fibrosing mediastinitis, thrombosis from indwelling catheter); dilated SVC may be visible as right mediastinal widening",
+      "x-tier": "Module"
+    }
+  },
+  "required": [
+    "svcAbnormality"
+  ]
+}

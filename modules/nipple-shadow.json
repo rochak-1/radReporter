@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "nipple-shadow",
+  "title": "Nipple shadow",
+  "parentSection": "soft_tissue",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Soft tissue nodular density projected over the lung field due to nipple superimposition",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Clinically significant only as a mimic — misidentification leads to unnecessary workup for a pulmonary nodule",
+      "x-notes": "Key mimic: pulmonary nodule. Correct identification avoids unnecessary CT",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side(s) on which nipple shadow is projected",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "Bilateral",
+      "x-clinicalSignificance": "Unilateral appearance raises suspicion — a true pulmonary nodule must be excluded",
+      "x-notes": "Unilateral nipple shadow (e.g. post-mastectomy or asymmetric positioning) may simulate solitary pulmonary nodule",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "projectedLocation": {
+      "type": "string",
+      "title": "Projected location",
+      "description": "Zone and approximate position of the shadow over the lung field",
+      "enum": [
+        "Lower zone — medialQALower zone — midLower zone — lateralMid zone"
+      ],
+      "default": "Lower zone — mid",
+      "x-clinicalSignificance": "Typical location below anterior 5th rib assists in recognition; atypical projection increases uncertainty",
+      "x-notes": "Typical: overlies 5th/6th anterior intercostal space; may vary with body habitus and positioning",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "symmetry": {
+      "type": "string",
+      "title": "Symmetry",
+      "description": "Whether the shadow is symmetric with the contralateral nipple",
+      "enum": [
+        "Symmetric bilaterally",
+        "Asymmetric",
+        "Unilateral only"
+      ],
+      "default": "Symmetric bilaterally",
+      "x-clinicalSignificance": "Asymmetric or unilateral shadow is the primary trigger for CT correlation to exclude true nodule",
+      "x-notes": "Post-mastectomy patients will always appear unilateral — document clinical context",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "morphology": {
+      "type": "string",
+      "title": "Morphology",
+      "description": "Appearance of the projected density",
+      "enum": [
+        "round",
+        "oval",
+        "Ill-defined",
+        "Lobulated"
+      ],
+      "default": "Well-defined round/oval",
+      "x-clinicalSignificance": "Ill-defined or lobulated morphology raises concern for true pathology despite typical location",
+      "x-notes": "True nipple shadow: smooth, round, well-defined, fades at edges, no surrounding reaction",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Reporter certainty of the finding on this projection",
+      "enum": [
+        "Definite",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Definite",
+      "x-clinicalSignificance": "Determines whether further imaging is recommended; directly affects patient pathway",
+      "x-notes": "Standard resolution: repeat PA with radio-opaque nipple markers; if shadow moves with marker — confirmed nipple",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "clinicalRecommendation": {
+      "type": "string",
+      "title": "Clinical recommendation",
+      "description": "Action arising from finding",
+      "enum": [
+        "No further imaging required",
+        "Correlate clinically",
+        "CT chest recommended",
+        "Mammography recommended"
+      ],
+      "default": "No further action",
+      "x-clinicalSignificance": "Avoids unnecessary CT when confident; ensures appropriate follow-up when uncertain",
+      "x-notes": "Repeat with nipple markers is low-cost first step before committing to CT",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

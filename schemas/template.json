@@ -1,0 +1,78 @@
+{
+  "title": "Chest X-Ray Report",
+  "institution": "Radiology Department",
+  "sections": [
+    {
+      "id": "technical-quality",
+      "file": "schemas/sections/technical-quality.json",
+      "label": "Technical Quality",
+      "enabled": true
+    },
+    {
+      "id": "soft_tissue",
+      "file": "schemas/sections/soft_tissue.json",
+      "label": "Soft Tissue",
+      "enabled": true
+    },
+    {
+      "id": "bones",
+      "file": "schemas/sections/bones.json",
+      "label": "Bones",
+      "enabled": true
+    },
+    {
+      "id": "pleura",
+      "file": "schemas/sections/pleura.json",
+      "label": "Pleura",
+      "enabled": true
+    },
+    {
+      "id": "diaphragm",
+      "file": "schemas/sections/diaphragm.json",
+      "label": "Diaphragm",
+      "enabled": true
+    },
+    {
+      "id": "lungs",
+      "file": "schemas/sections/lungs.json",
+      "label": "Lungs",
+      "enabled": true
+    },
+    {
+      "id": "pulmonary-vasculature",
+      "file": "schemas/sections/pulmonary-vasculature.json",
+      "label": "Pulmonary Vasculature",
+      "enabled": true
+    },
+    {
+      "id": "heart",
+      "file": "schemas/sections/heart.json",
+      "label": "Heart & Mediastinum",
+      "enabled": false
+    },
+    {
+      "id": "mediastinum",
+      "file": "schemas/sections/mediastinum.json",
+      "label": "Mediastinum",
+      "enabled": true
+    },
+    {
+      "id": "cardiac",
+      "file": "schemas/sections/cardiac.json",
+      "label": "Heart and Vessels",
+      "enabled": true
+    },
+    {
+      "id": "airway",
+      "file": "schemas/sections/airway.json",
+      "label": "Airway",
+      "enabled": true
+    },
+    {
+      "id": "linesandtubes",
+      "file": "schemas/sections/linesandtubes.json",
+      "label": "Lines and Tubes",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pleural-effusion",
+  "title": "Pleural Effusion",
+  "parentSection": "pleura",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of pleural fluid identified on the current radiograph",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Pleural effusion indicates underlying systemic, pleural, or pulmonary pathology; new or enlarging effusion requires aetiology workup; massive effusion causes mediastinal shift and respiratory compromise",
+      "x-notes": "CXR detects effusion only when >200 mL on erect PA view; lateral decubitus detects ~50 mL; ultrasound detects <10 mL; always consider whether effusion is transudative or exudative to direct workup",
+      "x-tier": "Module"
+    },
+    "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "Radiologist confidence in the diagnosis of pleural effusion",
+      "enum": [
+        "Confident",
+        "Probable",
+        "Possible"
+      ],
+      "default": "Confident",
+      "x-clinicalSignificance": "Low confidence should prompt ultrasound confirmation before pleurocentesis; subpulmonic effusion and pleural thickening may mimic each other on CXR",
+      "x-notes": "Subpulmonic effusion mimics elevated hemidiaphragm; lateral peak of apparent diaphragm displaced laterally is a clue; confirm with lateral decubitus or ultrasound",
+      "x-tier": "Module"
+    },
+    "laterality": {
+      "type": "string",
+      "title": "Laterality",
+      "description": "Side of pleural effusion",
+      "enum": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "—",
+      "x-clinicalSignificance": "Bilateral effusions favour systemic causes (cardiac failure, hypoalbuminaemia, renal failure); unilateral effusion in a patient over 40 without cardiac failure warrants malignancy exclusion",
+      "x-notes": "Right-sided predominance in cardiac failure; left-sided effusion in pancreatitis (reactive) and aortic dissection; bilateral asymmetric effusions require careful clinical correlation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Estimated volume of pleural effusion based on radiographic extent",
+      "enum": [
+        "Small (blunting of costophrenic angle only)",
+        "Moderate (up to hilum)",
+        "Large (above hilum)",
+        "Massive (complete opacification)"
+      ],
+      "default": "Small",
+      "x-clinicalSignificance": "Size determines urgency and management; massive effusion causes mediastinal shift and acute respiratory failure requiring emergency drainage; moderate-to-large effusions warrant diagnostic and therapeutic thoracocentesis",
+      "x-notes": "Massive effusion with ipsilateral mediastinal shift suggests exudative process (malignancy, haemothorax); massive effusion with contralateral shift suggests tension hydrothorax or large trapped lung",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "mediastinalShift": {
+      "type": "string",
+      "title": "Mediastinal Shift",
+      "description": "Direction of mediastinal shift in relation to the pleural effusion",
+      "enum": [
+        "No shift",
+        "Ipsilateral shift (toward effusion)",
+        "Contralateral shift (away from effusion)"
+      ],
+      "default": "No shift",
+      "x-clinicalSignificance": "Ipsilateral mediastinal shift with large effusion implies underlying lung collapse or endobronchial obstruction; contralateral shift is expected with large free effusion; absent shift with large effusion suggests trapped lung or bilateral disease",
+      "x-notes": "Ipsilateral shift: obstructing endobronchial lesion, mesothelioma with fixed mediastinum; no shift: bilateral effusions, stiff mediastinum post-surgery or radiotherapy; always correlate with clinical context",
+      "x-tier": "Module",
+      "x-trigger": "If Moderate / Large / Massive"
+    },
+    "meniscusSign": {
+      "type": "string",
+      "title": "Meniscus Sign",
+      "description": "Presence of a concave upper border meniscus indicating free-flowing pleural fluid",
+      "enum": [
+        "Present",
+        "Absent",
+        "Indeterminate"
+      ],
+      "default": "Present",
+      "x-clinicalSignificance": "Absent meniscus with a horizontal fluid level indicates hydropneumothorax; loculated effusion produces atypical contours without a standard meniscus; recognition prevents misdiagnosis",
+      "x-notes": "Horizontal fluid level: hydropneumothorax; Absent meniscus with convex border: loculated effusion, pleural mass; Subpulmonic effusion: flat apparent diaphragm with lateral peak",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "loculation": {
+      "type": "string",
+      "title": "Loculation",
+      "description": "Evidence of pleural fluid loculation on CXR",
+      "enum": [
+        "Absent",
+        "Present",
+        "Indeterminate"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Loculated effusions do not respond to positional change and cannot be drained without image guidance; they indicate prior pleural inflammation, infection, or haemothorax with fibrin deposition",
+      "x-notes": "Loculated effusion: empyema, haemothorax, post-pleurodesis, recurrent malignant effusion; D-shaped or lenticular opacity with obtuse pleural angle; CT and ultrasound guide drainage planning",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "associatedFindings": {
+      "type": "array",
+      "title": "Associated Findings",
+      "description": "Radiographic findings associated with the pleural effusion",
+      "items": {
+        "type": "string",
+        "enum": [
+          "None",
+          "Ipsilateral atelectasis",
+          "Contralateral atelectasis",
+          "Pulmonary oedema",
+          "Mediastinal mass",
+          "Rib lesion",
+          "Elevated hemidiaphragm",
+          "Subphrenic pathology"
+        ]
+      },
+      "default": [
+        "None"
+      ],
+      "x-clinicalSignificance": "Associated findings narrow the aetiology; pulmonary oedema with bilateral effusions confirms cardiac failure; rib destruction with unilateral effusion strongly suggests malignant pleural disease",
+      "x-notes": "Atelectasis ipsilateral to effusion is expected; contralateral atelectasis suggests bilateral disease; rib lesions with effusion: mesothelioma, metastatic disease, myeloma",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence",
+    "confidence"
+  ]
+}

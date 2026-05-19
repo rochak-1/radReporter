@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "cardiac-pacing-device",
+  "title": "Cardiac Pacing Device",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of a cardiac implantable electronic device (pacemaker or ICD) on the radiograph",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Confirms device presence and triggers systematic assessment of generator position, lead number, course, and tip positions",
+      "x-notes": "Includes single-chamber, dual-chamber, biventricular (CRT) pacemakers, ICDs, and leadless pacemakers; subcutaneous ICDs have no intracardiac leads",
+      "x-tier": "Module"
+    },
+    "deviceType": {
+      "type": "string",
+      "title": "Device Type",
+      "description": "Type of cardiac implantable electronic device identified",
+      "enum": [
+        "Single-chamber pacemaker",
+        "Dual-chamber pacemaker",
+        "Biventricular pacemaker (CRT)",
+        "ICD",
+        "CRT-D",
+        "Leadless pacemaker",
+        "Subcutaneous ICD",
+        "Indeterminate"
+      ],
+      "default": "Indeterminate",
+      "x-clinicalSignificance": "Device type determines expected lead number and positions; discrepancy between expected and visible leads suggests lead fracture, retraction, or dislodgement",
+      "x-notes": "CRT devices have three leads: RA, RV, and coronary sinus (CS) lead; CS lead projects over the lateral left ventricle on PA view",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "generatorPosition": {
+      "type": "string",
+      "title": "Generator Position",
+      "description": "Location of the pulse generator",
+      "enum": [
+        "Left pectoral",
+        "Right pectoral",
+        "Abdominal",
+        "Epicardial",
+        "Not visible"
+      ],
+      "default": "Left pectoral",
+      "x-clinicalSignificance": "Generator position guides clinical access for device interrogation and replacement; abdominal position is used in congenital heart disease or after prior chest surgery",
+      "x-notes": "Right-sided generators are used in situs inversus or left-sided vascular occlusion; document any change from prior position",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "leadTipRa": {
+      "type": "string",
+      "title": "Lead Tip — RA",
+      "description": "Position of the right atrial lead tip",
+      "enum": [
+        "Satisfactory (RA appendage)",
+        "Malpositioned",
+        "Retracted",
+        "Absent",
+        "Not assessable"
+      ],
+      "default": "Not assessable",
+      "x-clinicalSignificance": "RA lead dislodgement causes loss of AV synchrony and pacemaker syndrome; malposition into coronary sinus or RV causes inappropriate sensing or pacing",
+      "x-notes": "RA lead tip should project over the right heart border at the level of the RA appendage with a characteristic J-curve configuration",
+      "x-tier": "Module",
+      "x-trigger": "If Present and dual/biventricular device"
+    },
+    "leadTipRv": {
+      "type": "string",
+      "title": "Lead Tip — RV",
+      "description": "Position of the right ventricular lead tip",
+      "enum": [
+        "Satisfactory (RV apex)",
+        "Satisfactory (RVOT)",
+        "Malpositioned",
+        "Perforated (beyond cardiac silhouette)",
+        "Retracted",
+        "Not assessable"
+      ],
+      "default": "Not assessable",
+      "x-clinicalSignificance": "RV lead perforation causes pericardial effusion, tamponade, or diaphragmatic pacing; dislodgement results in loss of ventricular pacing with haemodynamic compromise",
+      "x-notes": "RV apex lead projects to the left and inferior; RVOT lead projects more superiorly; tip beyond the cardiac silhouette raises concern for perforation",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    },
+    "leadTipLvCs": {
+      "type": "string",
+      "title": "Lead Tip — LV (CS)",
+      "description": "Position of the coronary sinus lead tip in CRT devices",
+      "enum": [
+        "Satisfactory (lateral",
+        "posterolateral cardiac vein)",
+        "Malpositioned",
+        "Retracted",
+        "Not assessable",
+        "Not applicable"
+      ],
+      "default": "Not applicable",
+      "x-clinicalSignificance": "CS lead malposition reduces CRT response rate; dislodgement causes loss of cardiac resynchronisation and worsening heart failure",
+      "x-notes": "CS lead should project over the lateral LV wall on PA view; on lateral, it projects posteriorly; displacement into middle cardiac vein reduces efficacy",
+      "x-tier": "Module",
+      "x-trigger": "If CRT or CRT-D device"
+    },
+    "leadIntegrity": {
+      "type": "string",
+      "title": "Lead Integrity",
+      "description": "Assessment of visible lead integrity along the entire course",
+      "enum": [
+        "Intact",
+        "Fracture suspected",
+        "Insulation defect suspected",
+        "Retracted",
+        "Looped excessively",
+        "Not assessable"
+      ],
+      "default": "Intact",
+      "x-clinicalSignificance": "Lead fracture causes failure to pace or sense; insulation breach may cause inappropriate shocks from ICD; both require urgent device clinic review",
+      "x-notes": "Fracture most common at the subclavian crush zone (between clavicle and first rib); look for discontinuity or angulation in lead course",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}

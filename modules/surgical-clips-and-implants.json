@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "surgical-clips-and-implants",
+  "title": "Surgical Clips and Implants",
+  "parentSection": "linesandtubes",
+  "type": "object",
+  "properties": {
+    "presence": {
+      "type": "string",
+      "title": "Presence",
+      "description": "Presence of surgical clips, sternal wires, valve prostheses, or other implanted devices",
+      "enum": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Absent",
+      "x-clinicalSignificance": "Identifies prior surgical history relevant to current clinical context; valve prostheses and sternal wires indicate prior cardiac surgery affecting CXR interpretation",
+      "x-notes": "Sternal wires confirm median sternotomy; count and alignment of sternal wires should be noted; broken or displaced wire suggests dehiscence",
+      "x-tier": "Module"
+    },
+    "type": {
+      "type": "array",
+      "title": "Type",
+      "description": "Type of surgical hardware or implant identified",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Sternal wires",
+          "Surgical clips",
+          "Mechanical valve prosthesis",
+          "Bioprosthetic valve",
+          "Annuloplasty ring",
+          "Ventricular assist device",
+          "Spinal hardware",
+          "Rib fixation plates",
+          "Other"
+        ]
+      },
+      "x-clinicalSignificance": "Each implant type carries specific radiographic appearance and clinical associations relevant to interpreting overlying or adjacent findings",
+      "x-notes": "Mechanical valves are radiopaque with characteristic disc appearance; bioprosthetic valves may show only a radiopaque ring; always document valve position (aortic / mitral / tricuspid)",
+      "x-tier": "Module",
+      "x-trigger": "If Present"
+    }
+  },
+  "required": [
+    "presence"
+  ],
+  "reportTemplate": ""
+}
